@@ -1,43 +1,36 @@
-/* DoingTools: free alternatives to paid tools, each started with one command */
+/* DoingTools: pick the job, press the button, do the first five minutes */
 section { position: relative; }
 .a-kick { font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; color: var(--gold-ink); margin: 0 0 10px; }
-.t-hero { padding-block: 40px 56px; }
-.t-hero h1 { font-size: clamp(2.6rem, 7vw, 5.2rem); font-weight: 600; max-width: 14ch; }
-.t-lede { font-size: 1.2rem; color: var(--muted); max-width: 46ch; margin-top: 22px; }
-.t-go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.t-hero { padding-block: 40px 32px; }
+.t-hero h1 { font-size: clamp(2.4rem, 7vw, 5.2rem); font-weight: 600; }
+.t-lede { font-size: 1.2rem; color: var(--muted); max-width: 48ch; margin-top: 22px; }
+.t-count { display: inline-block; margin-top: 8px; padding: 8px 16px; border-radius: 999px; background: color-mix(in srgb, var(--gold) 16%, transparent); font-weight: 500; }
+.t-count b { color: var(--gold-ink); }
 
-.t-list { padding-block: 24px 40px; }
-.t-list h2, .t-start h2, .t-rule h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); }
-.t-grid { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 18px; }
-.t-card { display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: 18px; background: var(--surface);
-  box-shadow: 0 0 0 1px var(--rule), 0 18px 40px -30px rgba(20, 33, 61, .5); transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+.t-list { padding-block: 16px 40px; }
+.t-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 18px; }
+.t-card { display: flex; flex-direction: column; gap: 10px; padding: 26px 24px 22px; border-radius: 18px; background: var(--surface);
+  box-shadow: 0 0 0 1px var(--rule), 0 18px 40px -30px rgba(20, 33, 61, .5); transition: transform .3s var(--ease), box-shadow .3s var(--ease); scroll-margin-top: 130px; }
 .t-card:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--gold), 0 22px 44px -28px rgba(20, 33, 61, .55); }
 .t-feat { box-shadow: 0 0 0 2px var(--gold), 0 18px 40px -30px rgba(20, 33, 61, .5); }
-.t-feat::before { content: "New · for job seekers"; align-self: flex-start; font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+.t-feat::before { content: "For job seekers"; align-self: flex-start; font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
   background: var(--gold); color: #14213D; padding: 4px 10px; border-radius: 999px; }
 .t-rep { margin: 0; font-size: .74rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-ink); }
-.t-card h3 { font-size: 1.6rem; }
-.t-blurb { margin: 0; color: var(--muted); font-size: .97rem; flex: 1; }
-.t-meta { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.t-meta span { font-size: .78rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--rule); }
-.t-cmd, .t-start code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88rem; }
-.t-cmd { display: block; padding: 10px 12px; border-radius: 10px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--rule); overflow-x: auto; white-space: nowrap; }
-.t-src { font-size: .9rem; font-weight: 600; }
+.t-card h3 { font-size: 1.65rem; }
+.t-name { margin: -4px 0 0; color: var(--muted); font-size: .95rem; }
+.t-first { margin: 4px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--bg); font-size: .95rem; flex: 1; }
+.t-first span { display: block; font-size: .7rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-ink); margin-bottom: 4px; }
+.t-act { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px; }
+.t-act .btn { flex: 1 1 100%; justify-content: center; text-align: center; }
+.t-done { font: inherit; font-size: .88rem; font-weight: 600; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--rule); background: transparent; color: var(--muted); cursor: pointer; transition: all .25s var(--ease); }
+.t-done:hover { color: var(--ink); border-color: var(--muted); }
+.t-done[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.t-note { margin: 0; font-size: .82rem; color: var(--muted); }
+.t-card.is-done { box-shadow: 0 0 0 2px var(--ink), 0 18px 40px -30px rgba(20, 33, 61, .5); }
+.t-card.is-done h3 { text-decoration: line-through; text-decoration-color: var(--gold); text-decoration-thickness: 3px; }
 
-.t-start { padding-block: 56px 24px; }
-.t-start-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; }
-.t-start-grid > * { min-width: 0; }
-.t-start-grid > div p { color: var(--muted); max-width: 48ch; margin-top: 16px; }
-.t-steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 18px; }
-.t-steps li { counter-increment: s; position: relative; padding-left: 56px; min-width: 0; }
-.t-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
-  font-family: var(--display); font-size: 1.2rem; background: var(--gold); color: #14213D; }
-.t-steps b { display: block; font-family: var(--display); font-weight: 500; font-size: 1.25rem; margin-bottom: 8px; }
-.t-steps pre { margin: 0; padding: 14px 16px; border-radius: 12px; background: var(--ink); color: var(--bg); overflow-x: auto; }
-.t-steps span { display: block; margin-top: 8px; font-size: .92rem; color: var(--muted); }
-
-.t-rule { padding-block: 56px 80px; }
+.t-rule { padding-block: 48px 80px; }
+.t-rule h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); }
 .t-rule p { max-width: 62ch; margin-top: 16px; }
 .brief-use { font-family: var(--display); font-size: clamp(1.3rem, 2.6vw, 1.7rem); }
-
-@media (max-width: 880px) { .t-start-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+.t-dev { font-size: .88rem; color: var(--muted); }
