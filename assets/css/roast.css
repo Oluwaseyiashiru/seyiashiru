@@ -2,7 +2,7 @@
 .rr-hero { padding-block: 40px 50px; }
 .rr-hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 50px; align-items: center; }
 .rr-hero h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); line-height: 1.04; letter-spacing: -0.02em; }
-.rr-hero h1 em { font-style: italic; color: var(--gold-ink); }
+.rr-hero h1 em { font-style: italic; }
 .rt { position: relative; aspect-ratio: 1 / 1; width: 100%; max-width: 420px; justify-self: center; margin-block: 70px; }
 .rt-table { position: absolute; inset: 24%; border-radius: 50%; display: grid; place-items: center; align-content: center; gap: 4px; text-align: center; padding: 10px;
   background: radial-gradient(circle at 50% 35%, #1B2B57, #060D20 70%); color: #F3F8FF; box-shadow: 0 0 0 6px color-mix(in srgb, var(--gold) 35%, transparent), 0 30px 60px -30px rgba(6, 13, 32, .7); }

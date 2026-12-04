@@ -1,6 +1,6 @@
 /* Next level: a rising staircase, then a press-and-hold commitment around the portrait */
 .c-hero { max-width: 780px; padding-block: 48px 12px; }
-.c-hero h1 { font-size: clamp(2.6rem, 7vw, 5rem); font-weight: 600; }
+.c-hero h1 { font-size: clamp(2.6rem, 7vw, 5rem); }
 .c-lede { font-size: 1.15rem; color: var(--muted); max-width: 56ch; margin-top: 18px; }
 
 .c-plan { margin-block: 28px 64px; }
