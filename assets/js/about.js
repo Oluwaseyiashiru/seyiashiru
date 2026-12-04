@@ -7,11 +7,11 @@
   var lines = document.getElementById('p-lines'), path = document.getElementById('p-path');
   var NS = 'http://www.w3.org/2000/svg', TILT = -16 * Math.PI / 180;
   var ring = document.createElementNS(NS, 'ellipse');
-  ring.setAttribute('fill', 'none'); ring.setAttribute('stroke', '#D4A24C'); ring.setAttribute('stroke-width', '1.2'); ring.setAttribute('stroke-dasharray', '3 7'); ring.setAttribute('opacity', '.7');
+  ring.setAttribute('fill', 'none'); ring.setAttribute('stroke', '#FF5C7A'); ring.setAttribute('stroke-width', '1.2'); ring.setAttribute('stroke-dasharray', '3 7'); ring.setAttribute('opacity', '.7');
   path.appendChild(ring);
   var rays = chips.map(function () {
     var l = document.createElementNS(NS, 'line');
-    l.setAttribute('stroke', '#D4A24C'); l.setAttribute('stroke-width', '1.2'); l.setAttribute('stroke-dasharray', '2 5');
+    l.setAttribute('stroke', '#FF5C7A'); l.setAttribute('stroke-width', '1.2'); l.setAttribute('stroke-dasharray', '2 5');
     lines.appendChild(l); return l;
   });
   var hoverSlow = 1, t0 = performance.now(), last = t0, angle = 0;

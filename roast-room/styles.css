@@ -1,17 +1,17 @@
-/* The Roast Room, Oluwaseyi Ashiru edition: deep navy grounds, Fraunces for display, Montserrat for text, gold #D4A24C as the single accent. */
+/* The Roast Room, Oluwaseyi Ashiru edition: deep navy grounds, Fraunces for display, Montserrat for text, Hot Coral #FF5C7A as the single accent. */
 :root {
-  --canvas: #0b1830;
-  --surface: #0f2142;
-  --surface-2: #14294d;
-  --surface-3: #1c3459;
+  --canvas: #060D20;
+  --surface: #0D1733;
+  --surface-2: #13204A;
+  --surface-3: #1B2B57;
   --hairline: rgba(255, 255, 255, 0.08);
   --hairline-strong: rgba(255, 255, 255, 0.16);
   --ink: #ffffff;
-  --ink-soft: #c9d1dc;
-  --ink-mute: #96a2b5;
-  --accent: #D4A24C;
-  --accent-deep: #D4A24C;
-  --accent-soft: rgba(212, 162, 76, 0.14);
+  --ink-soft: #DCEBFF;
+  --ink-mute: #9DB0D3;
+  --accent: #FF5C7A;
+  --accent-deep: #FF5C7A;
+  --accent-soft: rgba(255, 92, 122, 0.14);
   --go: #3fcf8e;
   --amend: #ff9025;
   --dissent: #ff5a4f;

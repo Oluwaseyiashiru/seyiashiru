@@ -5,8 +5,8 @@
   "start_url": "roast.html?app=1",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F7F5F0",
-  "theme_color": "#14213D",
+  "background_color": "#F3F8FF",
+  "theme_color": "#060D20",
   "icons": [
     {
       "src": "assets/img/icon-192.png?v=3",

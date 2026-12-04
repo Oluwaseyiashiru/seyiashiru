@@ -1,17 +1,18 @@
 <p align="center">
-  <a href="https://oluwaseyiashiru.com"><img src="assets/brand/linkedin-cover.png" alt="Oluwaseyi Ashiru, Applied Learning Designer. I help people act on what they know. oluwaseyiashiru.com" width="100%"></a>
+  <a href="https://oluwaseyiashiru.com"><img src="assets/brand/linkedin-cover.png" alt="Oluwaseyi Ashiru, Knowledge Strategist. Making Knowledge Usable. oluwaseyiashiru.com" width="100%"></a>
 </p>
 
 <h1 align="center">oluwaseyiashiru.com</h1>
 
 <p align="center">
-  <b>Oluwaseyi Ashiru · Applied Learning Designer</b><br>
-  <i>Turning knowing into doing.</i>
+  <b>Oluwaseyi Ashiru · Knowledge Strategist</b><br>
+  <i>Making Knowledge Usable.</i>
 </p>
 
 <p align="center">
   <a href="https://oluwaseyiashiru.com">Website</a> ·
   <a href="https://oluwaseyiashiru.com/start.html">Act on it</a> ·
+  <a href="https://oluwaseyiashiru.com/tools.html">Free tools</a> ·
   <a href="https://oluwaseyiashiru.com/about.html">About</a> ·
   <a href="https://oluwaseyiashiru.com/speak.html">Speaking</a> ·
   <a href="https://oluwaseyiashiru.com/dothis">DO THIS</a>
@@ -58,19 +59,28 @@ assets/
 backend/   Google Apps Script USE Pack engine
 ```
 
+## Home and free tools
+
+The home page leads with "What are you stuck on?". `assets/js/home3.js` matches what a visitor types against a short catalogue of problems and solutions, in the browser (no server, no cost per search); `?q=` pre-fills it. `tools.html` ("Problems we solve") runs its fixes in the visitor's browser: CV match, week plan, task board, voice typing, voiceover, screen recorder and a page check. Booking and AI images need a server or a strong computer, so they are offered as "set up for you".
+
 ## USE Pack engine
 
-`backend/` holds the Google Apps Script that turns each Start entry into a USE Pack (Drive, Sheet, Gemini, PDF, email). Setup steps are in `backend/SETUP.md`. The site switches it on when `assets/js/config.js` has the web app URL. Keys live in Script Properties, never in this public repository.
+`backend/` holds the Google Apps Script that turns each Start entry into a USE Pack (Drive, Sheet, Gemini, PDF, email). Setup steps are in `backend/SETUP.md`. Free visitors get the first step and the first half of every part of the pack (`freePart` in `Code.gs`); the $1 unlock releases the rest. The site switches it on when `assets/js/config.js` has the web app URL. Keys live in Script Properties, never in this public repository.
 
 ## Brand
 
 | | |
 |---|---|
-| Title | Applied Learning Designer |
-| Logo line | Turning knowing into doing |
-| Statement | Information is what you hear. Learning is what you do about it. |
-| Colours | Navy `#14213D` · Warm white `#F7F5F0` · Gold `#D4A24C` · Slate `#5A6275` |
+| Designation | Knowledge Strategist |
+| Philosophy (logo line) | Making Knowledge Usable. |
+| Introduction | I’m Oluwaseyi Ashiru, a Knowledge Strategist. I make knowledge usable. |
+| How I work | Diagnose · Identify · Develop · Structure · Translate · Apply |
+| Visitor method | USE: understand it, simplify it, execute it |
+| Colours | Midnight Navy `#060D20` · Ice Blue `#DCEBFF` · Hot Coral `#FF5C7A` (small coral text on light: `#C42A4B`). Gold appears only inside the logo. |
 | Type | Fraunces (headings) · Montserrat (text) |
+| Retired | Applied Learning Designer; Turning knowing into doing as the master line; Teacher · Builder · Priest |
+
+The full strategy is the Brand Identity Strategy document (kept outside this public repository).
 
 Use only the approved logo exports in `assets/img/`. Never redraw or recolour the logo.
 
@@ -84,4 +94,4 @@ Use only the approved logo exports in `assets/img/`. Never redraw or recolour th
 
 [info@oluwaseyiashiru.com](mailto:info@oluwaseyiashiru.com) · WhatsApp [+234 703 313 4979](https://wa.me/2347033134979)
 
-<p align="center"><sub>© Oluwaseyi Ashiru · Doing under God</sub></p>
+<p align="center"><sub>© Oluwaseyi Ashiru · Making Knowledge Usable</sub></p>
