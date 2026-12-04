@@ -146,7 +146,7 @@ body.home-v2 { overflow: visible; display: block; touch-action: auto; height: au
 .home3 h2 { font-size: clamp(1.9rem, 4vw, 3rem); letter-spacing: -.02em; max-width: 20ch; }
 
 /* ---------- Hero ---------- */
-.hx-hero { padding: clamp(28px, 6vw, 72px) 0 clamp(48px, 7vw, 88px); }
+.hx-hero { overflow-x: clip; isolation: isolate; padding: clamp(28px, 6vw, 72px) 0 clamp(48px, 7vw, 88px); }
 .hx-who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0 0 18px; font-weight: 600; font-size: .98rem; }
 .hx-who span { font-weight: 500; color: var(--gold-ink); }
 .hx-hero h1 {
@@ -156,10 +156,80 @@ body.home-v2 { overflow: visible; display: block; touch-action: auto; height: au
 .hx-intro { font-size: clamp(1.06rem, 1.6vw, 1.22rem); max-width: 54ch; margin: 24px 0 0; color: var(--ink); }
 
 .hx-hero .wrap { position: relative; }
-.hx-face { position: absolute; right: max(20px, env(safe-area-inset-right, 0px)); top: 0; width: min(31vw, 380px); margin: 0; z-index: -1; }
-.hx-face img { width: 100%; border-radius: 999px 999px 28px 28px; background: var(--ice); box-shadow: 0 0 0 10px color-mix(in srgb, var(--ice) 60%, transparent); }
-.hx-face::after { content: ""; position: absolute; left: -22px; bottom: 40px; width: 56px; height: 56px; border-radius: 50%; background: var(--gold); }
-@media (max-width: 1100px) { .hx-face { display: none; } }
+
+/* Headline: three words, three tones; the last one is the promise, in gold, with a living underline */
+.hx-hero h1 .hx-w2 { color: color-mix(in srgb, var(--ink) 62%, #4A6FB0); }
+.hx-use {
+  font-style: normal; position: relative; display: inline-block; padding-bottom: .06em;
+  background: linear-gradient(100deg, #8A5F12 0%, #D4A24C 35%, #F2C77A 50%, #D4A24C 65%, #8A5F12 100%);
+  background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: #B07F2A;
+  -webkit-text-fill-color: transparent; animation: hx-sheen 7s ease-in-out infinite;
+}
+:root[data-theme="dark"] .hx-use { background-image: linear-gradient(100deg, #B07F2A 0%, #E2B866 35%, #FFE2A8 50%, #E2B866 65%, #B07F2A 100%); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hx-use { background-image: linear-gradient(100deg, #B07F2A 0%, #E2B866 35%, #FFE2A8 50%, #E2B866 65%, #B07F2A 100%); } }
+.hx-use::after {
+  content: ""; position: absolute; left: .02em; right: .08em; bottom: -.02em; height: .075em; border-radius: 1em;
+  background: linear-gradient(90deg, transparent, #D4A24C 18%, #F2C77A 50%, #D4A24C 82%, transparent) 0 0 / 200% 100%;
+  transform-origin: left; animation: hx-draw 1.1s .5s cubic-bezier(.65, 0, .35, 1) both, hx-flow 3.2s 1.6s linear infinite;
+}
+@keyframes hx-sheen { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+@keyframes hx-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes hx-flow { from { background-position: 200% 0; } to { background-position: 0 0; } }
+
+/* Lines that drift across the hero, left to right and back */
+.hx-lines { position: absolute; inset: -40px -50vw; z-index: -2; pointer-events: none; overflow: hidden; }
+.hx-lines i {
+  position: absolute; left: 0; width: 60%; height: 1px; opacity: .55;
+  background: linear-gradient(90deg, transparent, #D4A24C 50%, transparent);
+  animation: hx-drift 14s linear infinite;
+}
+.hx-lines i:nth-child(1) { top: 12%; }
+.hx-lines i:nth-child(2) { top: 31%; width: 40%; animation-duration: 19s; animation-direction: reverse; background: linear-gradient(90deg, transparent, #6F8FCB 50%, transparent); }
+.hx-lines i:nth-child(3) { top: 48%; animation-duration: 23s; animation-delay: -8s; }
+.hx-lines i:nth-child(4) { top: 64%; width: 50%; animation-duration: 17s; animation-delay: -5s; animation-direction: reverse; background: linear-gradient(90deg, transparent, #6F8FCB 50%, transparent); }
+.hx-lines i:nth-child(5) { top: 81%; width: 35%; animation-duration: 21s; animation-delay: -12s; }
+.hx-lines i:nth-child(6) { top: 94%; width: 45%; animation-duration: 26s; animation-delay: -3s; animation-direction: reverse; }
+@keyframes hx-drift { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+
+/* The portrait, floating in a lit frame */
+.hx-face { position: absolute; right: max(20px, env(safe-area-inset-right, 0px)); top: 10px; width: min(29vw, 360px); margin: 0; z-index: -1; }
+.hx-card {
+  display: block; position: relative; aspect-ratio: 1; border-radius: 30px; margin-top: 32%;
+  background: radial-gradient(120% 90% at 50% 0%, #FFFFFF 0%, #EAF3FF 55%, #DCEBFF 100%);
+  box-shadow: 0 0 0 1px rgba(212, 162, 76, .55), 0 0 0 9px rgba(220, 235, 255, .55), 0 40px 70px -30px rgba(6, 13, 32, .55);
+  animation: hx-float 6s ease-in-out infinite;
+}
+.hx-card img { position: absolute; left: 50%; bottom: 0; width: 94%; height: auto; transform: translateX(-50%); clip-path: inset(-60% -20% 0 -20% round 0 0 30px 30px); filter: drop-shadow(0 14px 22px rgba(6, 13, 32, .18)); }
+.hx-orbit {
+  position: absolute; left: -9%; right: -9%; top: 10%; aspect-ratio: 1; border-radius: 50%;
+  border: 1.5px solid rgba(212, 162, 76, .7); border-left-color: transparent; border-bottom-color: rgba(111, 143, 203, .55);
+  animation: hx-spin 18s linear infinite;
+}
+.hx-orbit::before { content: ""; position: absolute; top: 12%; right: 9%; width: 14px; height: 14px; border-radius: 50%; background: #D4A24C; box-shadow: 0 0 18px 4px rgba(212, 162, 76, .55); }
+.hx-shadow { display: block; width: 70%; height: 22px; margin: 26px auto 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(6, 13, 32, .35), transparent); animation: hx-shade 6s ease-in-out infinite; }
+:root[data-theme="dark"] .hx-card { box-shadow: 0 0 0 1px rgba(226, 184, 102, .8), 0 0 0 9px rgba(212, 162, 76, .12), 0 40px 80px -30px rgba(0, 0, 0, .8), 0 0 80px -10px rgba(212, 162, 76, .25); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hx-card { box-shadow: 0 0 0 1px rgba(226, 184, 102, .8), 0 0 0 9px rgba(212, 162, 76, .12), 0 40px 80px -30px rgba(0, 0, 0, .8), 0 0 80px -10px rgba(212, 162, 76, .25); } }
+:root[data-theme="dark"] .hx-shadow { background: radial-gradient(closest-side, rgba(0, 0, 0, .7), transparent); }
+@keyframes hx-float { 0%, 100% { transform: translateY(0) rotate(-.6deg); } 50% { transform: translateY(-16px) rotate(.6deg); } }
+@keyframes hx-shade { 0%, 100% { transform: scaleX(1); opacity: 1; } 50% { transform: scaleX(.78); opacity: .55; } }
+@keyframes hx-spin { to { transform: rotate(360deg); } }
+@media (max-width: 1100px) {
+  .hx-face { position: relative; right: auto; top: 0; width: min(62vw, 260px); margin: 0 auto 26px; z-index: 0; }
+  .hx-lines i:nth-child(even) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hx-use, .hx-use::after, .hx-lines i, .hx-card, .hx-orbit, .hx-shadow { animation: none; }
+  .hx-lines { display: none; }
+}
+
+/* Section rules carry a travelling glint, so the page never sits still */
+.hx-free, .hx-story, .hx-mean, .hx-how, .hx-ladder, .hx-work { overflow-x: clip; }
+.hx-free::before, .hx-story::before, .hx-mean::before, .hx-how::before, .hx-ladder::before, .hx-work::before {
+  content: ""; position: absolute; top: -1px; left: 0; width: 28%; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, #D4A24C, transparent); animation: hx-drift 9s linear infinite;
+}
+.hx-story::before, .hx-how::before, .hx-work::before { animation-direction: reverse; animation-duration: 12s; }
+@media (prefers-reduced-motion: reduce) { .hx-free::before, .hx-story::before, .hx-mean::before, .hx-how::before, .hx-ladder::before, .hx-work::before { animation: none; display: none; } }
 
 /* ---------- The ask console ---------- */
 .ask {
