@@ -118,9 +118,9 @@
     var lines = [], N = 0;
     function readColors() {
       var cs = getComputedStyle(root);
-      colors.line = cs.getPropertyValue('--thread').trim() || 'rgba(212,162,76,.3)';
-      colors.dot = cs.getPropertyValue('--gold').trim() || '#D4A24C';
-      colors.ink = cs.getPropertyValue('--thread-ink').trim() || 'rgba(20,33,61,.12)';
+      colors.line = cs.getPropertyValue('--thread').trim() || 'rgba(255, 92, 122,.3)';
+      colors.dot = cs.getPropertyValue('--gold').trim() || '#FF5C7A';
+      colors.ink = cs.getPropertyValue('--thread-ink').trim() || 'rgba(6, 13, 32,.12)';
     }
     function size() {
       dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -452,8 +452,19 @@
     });
   }
 
+  /* Fluid buttons: the fill blooms from the point where the pointer or finger enters. */
+  function mountFluid() {
+    function at(e) {
+      var b = e.target.closest && e.target.closest('.btn, .btn-alive'); if (!b) return;
+      var r = b.getBoundingClientRect();
+      b.style.setProperty('--bx', (e.clientX - r.left) + 'px'); b.style.setProperty('--by', (e.clientY - r.top) + 'px');
+    }
+    document.addEventListener('pointerover', at, { passive: true });
+    document.addEventListener('pointerdown', at, { passive: true });
+  }
+
   function ready() {
-    mountInstall();
+    mountInstall(); mountFluid();
     mountFloatTools(); mountToggles(); mountMenu(); mountSocial();
     var th = document.querySelector('canvas.threads'); if (th && th.getContext) Threads(th);
     var y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();

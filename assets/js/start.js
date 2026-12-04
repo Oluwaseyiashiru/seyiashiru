@@ -508,7 +508,7 @@
       if (!out.ok) { var er = new Error(out.error || 'failed'); er.code = out.code; er.detail = out.detail; throw er; }
       engine.classList.add('done');
       window.oaTrack && oaTrack('Lead', { content_name: 'USE Pack', status: out.locked ? 'free step' : 'full pack' });
-      engineMsg.textContent = out.locked ? 'Your one thing is above. Commit $1 and your full USE Pack opens here, with the PDF sent to your email.' : 'Your full USE Pack is below' + (out.member ? ' (Deeper Systems: ' + out.member + ' of 10 this month)' : '') + '. A copy is in your email.';
+      engineMsg.textContent = out.locked ? (out.pack && out.pack.preview === 'half' ? 'Your one thing is above, and half your USE Pack is below, free. Commit $1 to open the other half, with the PDF sent to your email.' : 'Your one thing is above. Commit $1 and your full USE Pack opens here, with the PDF sent to your email.') : 'Your full USE Pack is below' + (out.member ? ' (Deeper Systems: ' + out.member + ' of 10 this month)' : '') + '. A copy is in your email.';
       if (out.locked) { fromPack(out.pack); renderPack(out.pack); gate(out.pack); } else showFull(out);
       if (out.pdf) {
         var bytes = atob(out.pdf), arr = new Uint8Array(bytes.length);
@@ -574,28 +574,43 @@
     if (!reduce && fullpack.animate) fullpack.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.2,.7,.2,1)' });
   }
 
-  /* Free shows the one thing; the rest of the pack stays with the engine until the $1 is confirmed */
+  /* Free shows the first step and, from the current engine, the first half of the pack.
+     The second half stays with the engine until the $1 is confirmed. */
   function gate(p) {
+    var halfOpen = p && p.preview === 'half';
     var t = (p && p.teaser) || { plan: 3, checks: 3, tracker: 7, stuck: 3 };
     var box = el('div', 'locked'), inner = el('div', 'locked-inner'), over = el('div', 'unlock');
     function ghost(title, rows) {
+      if (!rows) return;
       inner.appendChild(el('h2', 'fp-h', title));
-      var tb = el('div', 'ghost-table'); for (var i = 0; i < rows; i++) { var r = el('div', 'ghost-row'); r.appendChild(el('span')); r.appendChild(el('span')); r.appendChild(el('span')); tb.appendChild(r); }
+      var tb = el('div', 'ghost-table'); for (var i = 0; i < Math.min(rows, 5); i++) { var r = el('div', 'ghost-row'); r.appendChild(el('span')); r.appendChild(el('span')); r.appendChild(el('span')); tb.appendChild(r); }
       inner.appendChild(tb);
     }
-    Array.prototype.slice.call(fullpack.children).forEach(function (n) { if (!n.classList.contains('fp-sign')) inner.appendChild(n); });
-    ghost('The action plan', t.plan || 3); ghost('Is it true?', t.checks || 2); ghost('Seven-day tracker', 4); ghost('If you get stuck', t.stuck || 3);
-    over.innerHTML = '<span class="ul-ring" aria-hidden="true"></span><p class="ul-k">Your full USE Pack is ready</p><h3>Unlock the whole plan for $1</h3>' +
-      '<ul><li>Every step after this one, tied to what you shared</li><li>Truth check on each key claim</li><li>Seven-day tracker and “if you get stuck” fixes</li><li>Saved on your device, PDF download, copy to your email</li></ul>' +
+    if (halfOpen) {
+      var kick = fullpack.querySelector('.fp-kicker'); if (kick) kick.textContent = 'Your USE Pack: the free half';
+      var note = el('p', 'half-note', 'You’re reading the first half of your pack, free. Each section below continues in the second half.');
+      if (kick) kick.insertAdjacentElement('afterend', note);
+    } else {
+      Array.prototype.slice.call(fullpack.children).forEach(function (n) { if (!n.classList.contains('fp-sign')) inner.appendChild(n); });
+    }
+    ghost('The action plan, continued', t.plan || (halfOpen ? 0 : 3)); ghost('Is it true? continued', t.checks || (halfOpen ? 0 : 2));
+    ghost('Seven-day tracker, continued', t.tracker || (halfOpen ? 0 : 4)); ghost('If you get stuck, continued', t.stuck || (halfOpen ? 0 : 3));
+    if (!inner.children.length) ghost('The rest of your pack', 3);
+    over.innerHTML = '<span class="ul-ring" aria-hidden="true"></span><p class="ul-k">' + (halfOpen ? 'You’ve seen half' : 'Your full USE Pack is ready') + '</p><h3>' + (halfOpen ? 'Open the other half for $1' : 'Unlock the whole plan for $1') + '</h3>' +
+      '<ul><li>The rest of the action plan, tied to what you shared</li><li>The rest of the truth check</li><li>The full seven-day tracker and every “if you get stuck” fix</li><li>Saved on your device, PDF download, copy to your email</li></ul>' +
       '<a class="btn btn-gold" href="commit.html#commit">Commit $1 to unlock</a><p class="ul-mail">Includes the PDF, sent to your email.</p>';
     box.appendChild(inner); box.appendChild(over);
     var sign = fullpack.querySelector('.fp-sign'); if (sign) fullpack.insertBefore(box, sign); else fullpack.appendChild(box);
     var dup = fullpack.querySelector('.fp-first'); if (dup) dup.remove();
     document.getElementById('pdf-dl').hidden = true;
     var ol = document.getElementById('u-steps'); ol.innerHTML = '';
-    ['Your next step, built on the same source', 'The step after that', 'How you’ll know it worked'].forEach(function (x) { var li = el('li'), d = el('div'); d.appendChild(el('strong', null, x)); d.appendChild(el('span', null, 'Unlocks with your full pack.')); li.appendChild(d); ol.appendChild(li); });
-    ol.classList.add('blur-lite');
-    var note = document.getElementById('u-note'); if (!note.textContent) note.textContent = 'The rest of your plan is in your full pack.';
+    var shown = halfOpen && p.plan ? p.plan.slice(0, 2) : [];
+    shown.forEach(function (c) { var li = el('li'), d = el('div'); d.appendChild(el('strong', null, c.what || c.step)); if (c.time) d.appendChild(el('span', null, c.time)); li.appendChild(d); ol.appendChild(li); });
+    if (!shown.length) {
+      ['Your next step, built on the same source', 'The step after that', 'How you’ll know it worked'].forEach(function (x) { var li = el('li'), d = el('div'); d.appendChild(el('strong', null, x)); d.appendChild(el('span', null, 'Unlocks with your full pack.')); li.appendChild(d); ol.appendChild(li); });
+      ol.classList.add('blur-lite');
+    }
+    var un = document.getElementById('u-note'); if (!un.textContent) un.textContent = halfOpen ? 'Half your plan is below, free. The rest opens for $1.' : 'The rest of your plan is in your full pack.';
   }
   function showFull(out) {
     fromPack(out.pack); renderPack(out.pack);
