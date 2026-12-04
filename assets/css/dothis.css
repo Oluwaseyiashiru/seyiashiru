@@ -90,7 +90,6 @@
 .dt-tiers span { color: var(--muted); font-size: .9rem; }
 .dt-close { padding-block: 70px 30px; text-align: center; }
 .dt-phil { margin: 0; font-family: var(--display); font-size: clamp(1.8rem, 4.6vw, 3rem); line-height: 1.2; color: var(--ink); }
-.dt-phil em { color: var(--gold-ink); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 @media (max-width: 760px) {
   .dt-why-grid, .dt-journey { grid-template-columns: 1fr; }
