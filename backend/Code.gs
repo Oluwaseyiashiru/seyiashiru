@@ -423,7 +423,7 @@ function notifyVisitor(d, p, id) {
       (f.from_source ? '<p style="margin:0 0 6px;font-size:12px;color:#D4A24C">From what you shared: ' + esc(f.from_source) + '</p>' : '') +
       '<p style="margin:0 0 8px;font-size:14px">' + esc(f.action) + '</p>' + (f.how && f.how.length ? '<ol style="margin:0 0 8px;padding-left:18px;font-size:13px">' + f.how.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ol>' : '') +
       '<p style="margin:0;font-size:12px;color:#C9CEDA">Time: ' + esc(f.time) + (f.done_when ? ' · Done when: ' + esc(f.done_when) : '') + '</p></div>' +
-      '<p>Half of your USE Pack is open for you now on the page. The other half (the rest of the plan, the truth check, the 7-day tracker and the fixes for when you get stuck) opens for $1. <a href="' + link + '" style="color:#D93A5C;font-weight:bold">Unlock the rest for $1</a>. Your pack number is <b>' + id + '</b>.</p>' +
+      '<p>Half of your USE Pack is open for you now on the page. The other half (the rest of the plan, the truth check, the 7-day tracker and the fixes for when you get stuck) opens for $1. <a href="' + link + '" style="color:#B07F2A;font-weight:bold">Unlock the rest for $1</a>. Your pack number is <b>' + id + '</b>.</p>' +
       '<p>Now act on it.<br>Oluwaseyi Ashiru · Making Knowledge Usable</p></div>'
   });
 }

@@ -118,8 +118,8 @@
     var lines = [], N = 0;
     function readColors() {
       var cs = getComputedStyle(root);
-      colors.line = cs.getPropertyValue('--thread').trim() || 'rgba(255, 92, 122,.3)';
-      colors.dot = cs.getPropertyValue('--gold').trim() || '#FF5C7A';
+      colors.line = cs.getPropertyValue('--thread').trim() || 'rgba(212, 162, 76,.3)';
+      colors.dot = cs.getPropertyValue('--gold').trim() || '#D4A24C';
       colors.ink = cs.getPropertyValue('--thread-ink').trim() || 'rgba(6, 13, 32,.12)';
     }
     function size() {

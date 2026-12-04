@@ -76,7 +76,7 @@ The home page leads with "What are you stuck on?". `assets/js/home3.js` matches 
 | Introduction | I’m Oluwaseyi Ashiru, a Knowledge Strategist. I make knowledge usable. |
 | How I work | Diagnose · Identify · Develop · Structure · Translate · Apply |
 | Visitor method | USE: understand it, simplify it, execute it |
-| Colours | Midnight Navy `#060D20` · Ice Blue `#DCEBFF` · Hot Coral `#FF5C7A` (small coral text on light: `#C42A4B`). Gold appears only inside the logo. |
+| Colours | Midnight Navy `#060D20` · Ice Blue `#DCEBFF` · Gold `#D4A24C` for every action and accent (small gold text on light: `#8A5F12`; on dark: `#E2B866`). |
 | Type | Fraunces (headings) · Montserrat (text) |
 | Retired | Applied Learning Designer; Turning knowing into doing as the master line; Teacher · Builder · Priest |
 
