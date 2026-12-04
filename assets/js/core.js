@@ -106,7 +106,9 @@
     btn.addEventListener('click', function () { set(!nav.classList.contains('open')); });
     nav.addEventListener('click', function (e) {
       var gb = e.target.closest('.ns-gb');
-      if (gb) { var g = gb.parentNode, open = !g.classList.contains('open'); g.classList.toggle('open', open); gb.setAttribute('aria-expanded', open ? 'true' : 'false'); return; }
+      if (gb) { var g = gb.parentNode, open = !g.classList.contains('open');
+        if (open) nav.querySelectorAll('.ns-g.open').forEach(function (o) { if (o !== g) { o.classList.remove('open'); var b = o.querySelector('.ns-gb'); if (b) b.setAttribute('aria-expanded', 'false'); } });
+        g.classList.toggle('open', open); gb.setAttribute('aria-expanded', open ? 'true' : 'false'); return; }
       if (e.target.closest('a')) set(false);
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); btn.focus(); } });
