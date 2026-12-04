@@ -109,8 +109,6 @@ html.is-dark .core-shadow { background: radial-gradient(closest-side, #000, rgba
 /* the menu sits under the logo, centred, before the quote */
 .home-top { flex-direction: column; gap: 4px; padding-bottom: 4px; }
 .home-menu { display: flex; justify-content: center; }
-.home-menu .nav-orb { width: 44px; height: 44px; }
-.home-menu .nav-orb svg { width: 38px; height: 38px; }
 body.nav-open .home-top { z-index: 70; background: transparent; }
 body.nav-open .act1 { z-index: 80; }
 .home-top .wordmark, .home-menu { position: relative; z-index: 60; }
@@ -149,32 +147,12 @@ body.home-v2 { overflow: visible; display: block; touch-action: auto; height: au
 .hx-hero { overflow-x: clip; isolation: isolate; padding: clamp(28px, 6vw, 72px) 0 clamp(48px, 7vw, 88px); }
 .hx-who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0 0 18px; font-weight: 600; font-size: .98rem; }
 .hx-who span { font-weight: 500; color: var(--gold-ink); }
-.hx-hero h1 {
-  font-size: clamp(3rem, 10.5vw, 7.6rem); line-height: .94; letter-spacing: -.035em; font-weight: 500;
-  font-variation-settings: "opsz" 144; max-width: 11ch;
-}
+.hx-hero h1 { font-size: clamp(3rem, 10.5vw, 7.6rem); max-width: 11ch; }
 .hx-intro { font-size: clamp(1.06rem, 1.6vw, 1.22rem); max-width: 54ch; margin: 24px 0 0; color: var(--ink); }
 
 .hx-hero .wrap { position: relative; }
 
-/* Headline: three words, three tones; the last one is the promise, in gold, with a living underline */
-.hx-hero h1 .hx-w2 { color: color-mix(in srgb, var(--ink) 62%, #4A6FB0); }
-.hx-use {
-  font-style: normal; position: relative; display: inline-block; padding-bottom: .06em;
-  background: linear-gradient(100deg, #8A5F12 0%, #D4A24C 35%, #F2C77A 50%, #D4A24C 65%, #8A5F12 100%);
-  background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: #B07F2A;
-  -webkit-text-fill-color: transparent; animation: hx-sheen 7s ease-in-out infinite;
-}
-:root[data-theme="dark"] .hx-use { background-image: linear-gradient(100deg, #B07F2A 0%, #E2B866 35%, #FFE2A8 50%, #E2B866 65%, #B07F2A 100%); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hx-use { background-image: linear-gradient(100deg, #B07F2A 0%, #E2B866 35%, #FFE2A8 50%, #E2B866 65%, #B07F2A 100%); } }
-.hx-use::after {
-  content: ""; position: absolute; left: .02em; right: .08em; bottom: -.02em; height: .075em; border-radius: 1em;
-  background: linear-gradient(90deg, transparent, #D4A24C 18%, #F2C77A 50%, #D4A24C 82%, transparent) 0 0 / 200% 100%;
-  transform-origin: left; animation: hx-draw 1.1s .5s cubic-bezier(.65, 0, .35, 1) both, hx-flow 3.2s 1.6s linear infinite;
-}
-@keyframes hx-sheen { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
-@keyframes hx-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes hx-flow { from { background-position: 200% 0; } to { background-position: 0 0; } }
+.hx-hero h1 em { font-style: normal; }
 
 /* Lines that drift across the hero, left to right and back */
 .hx-lines { position: absolute; inset: -40px -50vw; z-index: -2; pointer-events: none; overflow: hidden; }
@@ -218,7 +196,7 @@ body.home-v2 { overflow: visible; display: block; touch-action: auto; height: au
   .hx-lines i:nth-child(even) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hx-use, .hx-use::after, .hx-lines i, .hx-card, .hx-orbit, .hx-shadow { animation: none; }
+  .hx-lines i, .hx-card, .hx-orbit, .hx-shadow { animation: none; }
   .hx-lines { display: none; }
 }
 

@@ -2,7 +2,7 @@
 .sp-hero { padding-block: 40px 60px; }
 .sp-hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 50px; align-items: center; }
 .sp-hero h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); line-height: 1.04; letter-spacing: -0.02em; }
-.sp-hero h1 em { font-style: italic; color: var(--gold-ink); }
+.sp-hero h1 em { font-style: italic; }
 .sp-lede { font-size: 1.12rem; color: var(--muted); max-width: 46ch; margin: 18px 0 26px; }
 .sp-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .sp-photo { position: relative; border-radius: 30px; overflow: hidden; aspect-ratio: 4 / 5; box-shadow: 0 40px 80px -40px rgba(6, 13, 32, .6); }
