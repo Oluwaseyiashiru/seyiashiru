@@ -129,6 +129,15 @@ html.is-auto .orbit-toggle .moonlet { transform: rotate(90deg); }
 .fresh-toast { position: fixed; left: 50%; top: 18px; z-index: 60; transform: translateX(-50%); margin: 0; padding: 10px 16px; border-radius: 12px;
   background: var(--ink); color: var(--bg); font-size: .86rem; font-weight: 500; box-shadow: 0 14px 30px -16px rgba(0,0,0,.6); transition: opacity .5s, transform .5s; }
 .fresh-toast.out { opacity: 0; transform: translate(-50%, -10px); }
+.chan-btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px 0 14px; border-radius: 999px; text-decoration: none; white-space: nowrap;
+  background: color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  box-shadow: 0 0 0 1px var(--rule), 0 12px 26px -16px rgba(6, 13, 32, .55); color: var(--ink); font-family: var(--display); font-size: 1rem; transition: box-shadow .3s; }
+.chan-btn svg { width: 18px; height: 18px; color: var(--gold); flex: none; }
+.chan-btn i { font-style: normal; color: var(--gold); transition: transform .35s var(--ease); }
+.chan-btn:hover { box-shadow: 0 0 0 1px var(--gold), 0 12px 26px -16px rgba(6, 13, 32, .55); }
+.chan-btn:hover i, .chan-btn:focus-visible i { transform: translateX(4px); }
+@media (max-width: 640px) { .chan-btn { height: 40px; padding: 0 14px 0 12px; font-size: .9rem; gap: 6px; } .chan-btn i { display: none; } }
+@media (max-width: 340px) { .chan-btn .cb-w { display: none; } }
 @media (max-width: 640px) { .float-tools .orbit-toggle, .fresh-btn { width: 46px; height: 46px; } .fresh-btn svg, .float-tools .orbit-toggle svg { width: 38px; height: 38px; } }
 
 /* ---------- Inner pages: threads of order ---------- */
@@ -249,7 +258,7 @@ main.inner-main { min-height: calc(100vh - 104px); padding-bottom: 72px; }
 .foot-row { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 22px; }
 .foot-small { margin: 0; font-size: .84rem; color: #C9CEDA; min-width: 0; }
 .foot-small { white-space: nowrap; }
-@media (max-width: 520px) { .foot-row { gap: 10px; padding-top: 16px; } .foot-small { font-size: .64rem; letter-spacing: -.005em; } .foot-links a { font-size: .7rem; } .foot-links { gap: 12px; flex: none; flex-wrap: nowrap; } }
+@media (max-width: 520px) { .foot-row { gap: 10px; padding-top: 16px; } .foot-small { font-size: .64rem; letter-spacing: -.005em; white-space: normal; } .foot-links a { font-size: .7rem; } .foot-links { gap: 12px; flex: none; flex-wrap: nowrap; } }
 .foot-links { display: flex; gap: 6px 22px; flex-wrap: wrap; }
 .foot-links a { color: #F3F8FF; font-size: .88rem; font-weight: 500; text-decoration: none; padding: 6px 0; }
 .foot-links a:hover { color: #D4A24C; }
