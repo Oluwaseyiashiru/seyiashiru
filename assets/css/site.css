@@ -242,9 +242,10 @@ main.inner-main { min-height: calc(100vh - 104px); padding-bottom: 72px; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 .m-big { padding-block: 18px 16px; border-bottom: 1px solid rgba(220, 235, 255, .12); }
 .m-big span { font-family: var(--display); font-weight: 500; font-size: clamp(1.35rem, 3.6vw, 2.4rem); line-height: 1; letter-spacing: -0.02em; }
-.m-big span:nth-child(odd) { color: #D4A24C; }
-.m-big span:nth-child(even) { color: transparent; -webkit-text-stroke: 1px rgba(220, 235, 255, .6); }
-.m-big span::after { content: "\2726"; display: inline-block; margin-left: 28px; font-size: .32em; vertical-align: middle; color: #D4A24C; -webkit-text-stroke: 0; }
+.m-big span:nth-child(3n+1) { color: #EAF2FF; }
+.m-big span:nth-child(3n+2) { color: #8FA9DC; }
+.m-big span:nth-child(3n) { color: #D4A24C; }
+.m-big span::after { content: "\2726"; display: inline-block; margin-left: 28px; font-size: .32em; vertical-align: middle; color: #D4A24C; }
 .foot-row { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 22px; }
 .foot-small { margin: 0; font-size: .84rem; color: #C9CEDA; min-width: 0; }
 .foot-small { white-space: nowrap; }
