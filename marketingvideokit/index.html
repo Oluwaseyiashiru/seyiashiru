@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Montserrat:wght@400;500;600;700&display=swap">
 <style>
 /* VOICE occasion: a maker showing a friend how it works; practical, a little playful
    IDEA a papercut storyboard: cream paper, cut-out cards with a hard offset shadow, one orange
@@ -35,9 +35,21 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
-h1{font-size:clamp(38px,5.6vw,64px)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,5.6vw,64px);line-height:1.04;letter-spacing:-.02em}
 h2{font-size:clamp(30px,3.6vw,44px)}
+/* The site's headline voice (assets/css/site.css): ink, a blue middle tone, a gold word with a sheen and a flowing underline */
+.hl-b{color:color-mix(in srgb,var(--ink) 62%,#4A6FB0)}
+h1 em,h2 em{font-style:normal;background:linear-gradient(100deg,#8A5F12 0%,#C39035 30%,#E2B866 50%,#C39035 70%,#8A5F12 100%) 100% 0/220% 100%;-webkit-background-clip:text;background-clip:text;color:#B07F2A;-webkit-text-fill-color:transparent;animation:hl-sheen 7s ease-in-out infinite;padding-right:.12em;margin-right:-.08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+:root[data-theme=dark] h1 em,:root[data-theme=dark] h2 em,.dark h2 em{background-image:linear-gradient(100deg,#B07F2A 0%,#E2B866 35%,#FFE2A8 50%,#E2B866 65%,#B07F2A 100%)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h1 em,:root:not([data-theme=light]) h2 em{background-image:linear-gradient(100deg,#B07F2A 0%,#E2B866 35%,#FFE2A8 50%,#E2B866 65%,#B07F2A 100%)}}
+.dark .hl-b{color:color-mix(in srgb,var(--lite) 62%,#4A6FB0)}
+.hl-u{position:relative;display:inline-block;white-space:nowrap}
+.hl-u::after{content:"";position:absolute;left:.02em;right:.08em;bottom:-.04em;height:.075em;border-radius:1em;background:linear-gradient(90deg,transparent,#D4A24C 18%,#F2C77A 50%,#D4A24C 82%,transparent) 0 0/200% 100%;transform-origin:left;animation:hl-draw 1.1s .5s cubic-bezier(.65,0,.35,1) both,hl-flow 3.2s 1.6s linear infinite}
+@keyframes hl-sheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@keyframes hl-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes hl-flow{from{background-position:200% 0}to{background-position:0 0}}
+.n-kick{margin:0 0 12px;font:600 .78rem Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--acct)}
 h3{font-size:22px}
 p{margin:0}
 a{color:inherit}
@@ -51,17 +63,17 @@ img,video{max-width:100%;display:block}
 .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .btn.go{background:var(--acc);color:#060D20}
 .nw{white-space:nowrap}
-.lede{font-size:18px;color:var(--mute);max-width:34em}
+.lede{font-size:1.12rem;color:var(--mute);max-width:46ch}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px max(5vw,16px)}
-.brand{font:700 19px Fraunces,Georgia,serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand{font:600 19px Fraunces,Georgia,serif;text-decoration:none;display:flex;align-items:center;gap:10px}
 .dot{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none}
 .links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
 .links a{text-decoration:none;color:var(--mute);font-weight:500}
 .links a:hover{color:var(--ink)}
 nav .btn{min-height:44px}
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.hero .lede{margin:22px 0 26px}
+.hero .lede{margin:18px 0 26px}
 .acts{display:flex;gap:12px;flex-wrap:wrap}
 .price{margin-top:22px;font-size:15px;color:var(--mute)}
 .price b{color:var(--ink);font-size:17px}
@@ -73,17 +85,17 @@ nav .btn{min-height:44px}
 .phone video{border-radius:24px;aspect-ratio:9/16;width:100%;background:#000;object-fit:cover}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:14px;overflow:hidden;margin-top:clamp(36px,5vw,64px)}
 .facts div{background:var(--card);padding:16px 18px}
-.facts b{display:block;font:700 22px Fraunces,Georgia,serif}
+.facts b{display:block;font:600 22px Fraunces,Georgia,serif}
 .facts span{color:var(--mute);font-size:14px}
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:32px}
-.head p{color:var(--mute);font-size:17px}
+.head{margin-bottom:32px}
+.head p{color:var(--mute);font-size:1.12rem;max-width:46ch;margin-top:14px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .three .cut{padding:22px}
 .three p{color:var(--mute);margin-top:8px}
 .demo{margin-top:28px;overflow:hidden}
 .steps{counter-reset:s;display:grid;gap:18px}
 .step{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start;padding:22px}
-.step::before{counter-increment:s;content:counter(s);width:48px;height:48px;border-radius:50%;background:var(--acc);border:2px solid var(--line);display:grid;place-items:center;font:700 22px Fraunces,Georgia,serif;color:#060D20}
+.step::before{counter-increment:s;content:counter(s);width:48px;height:48px;border-radius:50%;background:var(--acc);border:2px solid var(--line);display:grid;place-items:center;font:600 22px Fraunces,Georgia,serif;color:#060D20}
 .step p{color:var(--mute);margin-top:6px}
 pre{margin:0;overflow-x:auto;background:var(--deep);color:var(--lite);border-radius:10px;padding:14px 16px;font:13.5px/1.6 ui-monospace,Menlo,monospace}
 .dark{background:var(--deep);color:var(--lite)}
@@ -92,7 +104,7 @@ pre{margin:0;overflow-x:auto;background:var(--deep);color:var(--lite);border-rad
 .bar{display:grid;grid-template-columns:minmax(9em,13em) minmax(0,1fr) 5.5em;gap:8px 14px;align-items:center}
 .bar .t{height:34px;border-radius:8px;background:#26365C;border:2px solid var(--lite)}
 .bar.kit .t{background:var(--acc)}
-.bar .v{font:700 20px Fraunces,Georgia,serif;text-align:right;white-space:nowrap}
+.bar .v{font:600 20px Fraunces,Georgia,serif;text-align:right;white-space:nowrap}
 .bar small{display:block;color:var(--lmute);font-size:13px}
 .note{font-size:14px;margin-top:22px;max-width:62em}
 .ai{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
@@ -103,7 +115,7 @@ pre{margin:0;overflow-x:auto;background:var(--deep);color:var(--lite);border-rad
 .offer{display:grid;grid-template-rows:auto 1fr;overflow:hidden}
 .offer video{aspect-ratio:9/16;width:100%;height:auto;background:#000;border-bottom:2px solid var(--line)}
 .offer .in{padding:20px;display:flex;flex-direction:column;gap:10px}
-.offer .pr{font:700 26px Fraunces,Georgia,serif}
+.offer .pr{font:600 26px Fraunces,Georgia,serif}
 .offer .pr span{font:500 15px Montserrat,sans-serif;color:var(--mute)}
 .offer ul{margin:0;padding-left:18px;color:var(--mute)}
 .offer .btn{margin-top:auto}
@@ -112,7 +124,7 @@ pre{margin:0;overflow-x:auto;background:var(--deep);color:var(--lite);border-rad
 .terms b{color:var(--ink)}
 .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
 details{border-bottom:2px solid var(--line);padding:4px 0}
-summary{cursor:pointer;font:700 19px Fraunces,Georgia,serif;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary{cursor:pointer;font:600 19px Fraunces,Georgia,serif;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
 summary::after{content:"+";color:var(--acct)}
 details[open] summary::after{content:"–"}
 details p{color:var(--mute);padding-bottom:16px}
@@ -125,9 +137,9 @@ details p{color:var(--mute);padding-bottom:16px}
 footer{border-top:2px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;color:var(--mute);font-size:15px}
 @media(max-width:900px){.three,.ai,.offers,.terms{grid-template-columns:repeat(2,minmax(0,1fr))}.step{grid-template-columns:56px minmax(0,1fr)}.step pre{grid-column:1/-1}}
-@media(max-width:760px){.hero,.head,.faq{grid-template-columns:minmax(0,1fr)}.stage{justify-items:center;grid-template-columns:minmax(0,1fr)}.script{display:none}.links{display:none}nav .wrap{flex-wrap:nowrap;gap:12px}.brand{font-size:17px}nav .btn{margin-left:auto;padding:0 16px;white-space:nowrap}}
+@media(max-width:760px){.hero,.faq{grid-template-columns:minmax(0,1fr)}.stage{justify-items:center;grid-template-columns:minmax(0,1fr)}.script{display:none}.links{display:none}nav .wrap{flex-wrap:nowrap;gap:12px}.brand{font-size:17px}nav .btn{margin-left:auto;padding:0 16px;white-space:nowrap}}
 @media(max-width:600px){.three,.ai,.offers,.terms{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr) 5em}.bar .tr{grid-column:1/-1;grid-row:2}h3{font-size:20px}}
-@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}h1 em,h2 em,.hl-u::after{animation:none}}
 </style>
 </head>
 <body>
@@ -140,7 +152,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <header class="band" id="top"><div class="wrap">
   <div class="hero">
     <div>
-      <h1>Write a script. Get a talking-cartoon video.</h1>
+      <p class="n-kick">Marketing Video Kit</p>
+      <h1>Write a <span class="hl-b">script.</span><br><em>Get a talking-cartoon <span class="hl-u">video.</span></em></h1>
       <p class="lede">One presenter, or two people in an interview or a product review. Lip-synced, in a free voice or a clone of your own, with captions, music and a cover. It runs on your computer. You pay once.</p>
       <div class="acts">
         <a class="btn go" data-offer="launch" href="#prices">Get the kit for $19</a>
@@ -162,7 +175,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 </div></header>
 
 <section class="band" id="formats"><div class="wrap">
-  <div class="head"><h2>Three formats from one script</h2><p>Each sentence gets its own animated card, and every part of a card appears on the word that names it. The speaker steps forward; the listener nods and blinks.</p></div>
+  <div class="head"><h2>Three <span class="hl-b">formats from</span> <em class="hl-u">one script</em></h2><p>Each sentence gets its own animated card, and every part of a card appears on the word that names it. The speaker steps forward; the listener nods and blinks.</p></div>
   <div class="three">
     <div class="cut"><h3>Solo presenter</h3><p>One cartoon host talks to camera. Tips, announcements, offers, explainers.</p></div>
     <div class="cut"><h3>Interview</h3><p>Interviewer and guest, with name tags for each role. Good for questions your buyers really ask.</p></div>
@@ -172,7 +185,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 </div></section>
 
 <section class="band" id="how" style="padding-top:0"><div class="wrap">
-  <div class="head"><h2>How it works</h2><p>About two minutes of rendering for a 17-second video on an ordinary 4-core computer with no graphics card.</p></div>
+  <div class="head"><h2>How the <span class="hl-b">kit</span> <em class="hl-u">works</em></h2><p>About two minutes of rendering for a 17-second video on an ordinary 4-core computer with no graphics card.</p></div>
   <div class="steps">
     <div class="step cut"><div><h3>Write the script</h3><p>Who speaks, what they say and what card shows. Or ask your AI to write it for you.</p></div>
 <pre>"say": "Setup took five minutes.",
@@ -187,13 +200,13 @@ python -m mvk stills video.json --at 1,5,9</pre></div>
 </div></section>
 
 <section class="band dark" id="cost"><div class="wrap">
-  <div class="head"><h2>A year of videos for one payment</h2><p>Twelve months on the entry plans of two hosted avatar apps, against the kit licence.</p></div>
+  <div class="head"><h2>A year of videos <span class="hl-b">for</span> <em class="hl-u">one payment</em></h2><p>Twelve months on the entry plans of two hosted avatar apps, against the kit licence.</p></div>
   <div class="bars" id="bars"></div>
   <p class="note">Monthly prices as reported in December 2026 pricing reviews; check each vendor's own page. They are not like for like: those apps make photo-real avatars and limit minutes, the kit makes illustrated cartoons with no minute limit. You pay in computer time and in writing good scripts.</p>
 </div></section>
 
 <section class="band" id="ai"><div class="wrap">
-  <div class="head"><h2>Works with your AI</h2><p>Use it at a terminal, or let an assistant write the script, set your brand and render the video for you.</p></div>
+  <div class="head"><h2>Works <span class="hl-b">with your</span> <em class="hl-u">AI</em></h2><p>Use it at a terminal, or let an assistant write the script, set your brand and render the video for you.</p></div>
   <div class="ai">
     <div class="cut"><h3>Command line</h3><p>Six commands: <code>check</code>, <code>voice</code>, <code>stills</code>, <code>page</code>, <code>make</code>, <code>avatars</code>.</p></div>
     <div class="cut"><h3>Agent skill</h3><p>A ready skill for Claude Code and other agents that read skills. Ask for "a 40-second interview about our new feature".</p></div>
@@ -202,7 +215,7 @@ python -m mvk stills video.json --at 1,5,9</pre></div>
 </div></section>
 
 <section class="band" id="prices" style="padding-top:0"><div class="wrap">
-  <div class="head"><h2>Pick your offer</h2><p>The kit licence is the only one-off price. The other offers are monthly, except the workshop, which is per team. Naira for buyers in Nigeria, dollars elsewhere.</p></div>
+  <div class="head"><h2>Pick <span class="hl-b">your</span> <em class="hl-u">offer</em></h2><p>The kit licence is the only one-off price. The other offers are monthly, except the workshop, which is per team. Naira for buyers in Nigeria, dollars elsewhere.</p></div>
   <div class="offers" id="offers"></div>
   <div class="terms">
     <p><b>Refunds.</b> 7 days on the kit licence if it won't install on your machine. Monthly offers can be cancelled before the next month.</p>
@@ -213,7 +226,7 @@ python -m mvk stills video.json --at 1,5,9</pre></div>
 
 <section class="band" id="faq" style="padding-top:0"><div class="wrap faq">
   <div>
-    <h2>Questions</h2>
+    <h2>Good <em class="hl-u">questions</em></h2>
     <details><summary>What do I need to run it?</summary><p>Python 3.10 or newer, Node.js 18 or newer and ffmpeg, on Windows, macOS or Linux. The install guide covers each system step by step.</p></details>
     <details><summary>Can it use my own voice?</summary><p>Yes. Record a clear 10 to 30 second clip and the clone voice runs on your computer; the clip never leaves it. Cloned lines take about a minute each on a normal computer. Only clone a voice with that person's consent.</p></details>
     <details><summary>Can the cartoon look like me?</summary><p>You can adjust a preset yourself: skin, hair, beard, outfit, glasses. Or take Kit + avatar of you, and we tune one to your photo with two rounds of changes.</p></details>
@@ -234,7 +247,7 @@ python -m mvk stills video.json --at 1,5,9</pre></div>
 </div></section>
 
 <section class="band dark close"><div class="wrap">
-  <h2>Your next video is a script away.</h2>
+  <h2>Your next video <span class="hl-b">is a</span> <em class="hl-u">script away.</em></h2>
   <div class="acts"><a class="btn go" data-offer="launch" href="#prices">Get the kit for $19</a><a class="btn" data-offer="avatar" href="#prices">Get an avatar of you</a></div>
   <p>Launch price for the first 14 days or the first 50 buyers.</p>
 </div></section>
