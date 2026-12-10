@@ -11,26 +11,31 @@
 <meta property="og:url" content="https://oluwaseyiashiru.com/marketingvideokit/">
 <meta property="og:title" content="Marketing Video Kit: write a script, get a talking-cartoon video">
 <meta property="og:description" content="One presenter, or two in an interview or review. Lip-synced, in your own voice, with captions, music and a cover. Pay once.">
-<meta property="og:image" content="https://oluwaseyiashiru.com/marketingvideokit/demo.jpg">
+<meta property="og:image" content="https://oluwaseyiashiru.com/marketingvideokit/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marketing Video Kit: write a script, get a talking-cartoon video">
+<meta name="twitter:image" content="https://oluwaseyiashiru.com/marketingvideokit/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#060D20">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Montserrat:wght@400;500;600;700&display=swap">
 <style>
 /* VOICE occasion: a maker showing a friend how it works; practical, a little playful
    IDEA a papercut storyboard: cream paper, cut-out cards with a hard offset shadow, one orange
    PICTURE the promo playing in a phone, a script card feeding it
    COLOUR Oluwaseyi Ashiru brand: ice blue #DCEBFF ground, midnight navy #060D20 ink and bands, gold #D4A24C actions; night is navy
-   TYPE Space Grotesk 700 + Inter
+   TYPE Fraunces 600 + Montserrat, the site brand
    LAYOUT laptop: title and buttons left, phone and script right in one cut-out stage; phone: title, phone, buttons */
 :root{color-scheme:light dark;--bg:light-dark(#DCEBFF,#060D20);--ink:light-dark(#060D20,#DCEBFF);--card:light-dark(#FFFFFF,#0E1A36);--mute:light-dark(#3A4766,#A9B9D6);--acc:#D4A24C;--acct:light-dark(#8A5F12,#E2B866);--line:light-dark(#060D20,#DCEBFF);--deep:light-dark(#060D20,#020611);--lite:#DCEBFF;--lmute:#A9B9D6}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
 h1{font-size:clamp(38px,5.6vw,64px)}
 h2{font-size:clamp(30px,3.6vw,44px)}
 h3{font-size:22px}
@@ -49,7 +54,7 @@ img,video{max-width:100%;display:block}
 .lede{font-size:18px;color:var(--mute);max-width:34em}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px max(5vw,16px)}
-.brand{font:700 19px "Space Grotesk",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand{font:700 19px Fraunces,Georgia,serif;text-decoration:none;display:flex;align-items:center;gap:10px}
 .dot{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none}
 .links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
 .links a{text-decoration:none;color:var(--mute);font-weight:500}
@@ -63,12 +68,12 @@ nav .btn{min-height:44px}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;justify-items:end}
 .script{padding:16px 18px;font:500 13.5px/1.6 ui-monospace,Menlo,monospace;transform:rotate(-2deg);align-self:center;max-width:290px}
 .script .k{color:var(--acct)}
-.script small{display:block;font:600 13px Inter,sans-serif;color:var(--mute);margin-bottom:6px}
+.script small{display:block;font:600 13px Montserrat,sans-serif;color:var(--mute);margin-bottom:6px}
 .phone{width:min(300px,70vw);border:2px solid var(--line);border-radius:34px;padding:10px;background:var(--deep);box-shadow:8px 8px 0 var(--acc)}
 .phone video{border-radius:24px;aspect-ratio:9/16;width:100%;background:#000;object-fit:cover}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:14px;overflow:hidden;margin-top:clamp(36px,5vw,64px)}
 .facts div{background:var(--card);padding:16px 18px}
-.facts b{display:block;font:700 22px "Space Grotesk",sans-serif}
+.facts b{display:block;font:700 22px Fraunces,Georgia,serif}
 .facts span{color:var(--mute);font-size:14px}
 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:32px}
 .head p{color:var(--mute);font-size:17px}
@@ -78,7 +83,7 @@ nav .btn{min-height:44px}
 .demo{margin-top:28px;overflow:hidden}
 .steps{counter-reset:s;display:grid;gap:18px}
 .step{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start;padding:22px}
-.step::before{counter-increment:s;content:counter(s);width:48px;height:48px;border-radius:50%;background:var(--acc);border:2px solid var(--line);display:grid;place-items:center;font:700 22px "Space Grotesk",sans-serif;color:#060D20}
+.step::before{counter-increment:s;content:counter(s);width:48px;height:48px;border-radius:50%;background:var(--acc);border:2px solid var(--line);display:grid;place-items:center;font:700 22px Fraunces,Georgia,serif;color:#060D20}
 .step p{color:var(--mute);margin-top:6px}
 pre{margin:0;overflow-x:auto;background:var(--deep);color:var(--lite);border-radius:10px;padding:14px 16px;font:13.5px/1.6 ui-monospace,Menlo,monospace}
 .dark{background:var(--deep);color:var(--lite)}
@@ -87,7 +92,7 @@ pre{margin:0;overflow-x:auto;background:var(--deep);color:var(--lite);border-rad
 .bar{display:grid;grid-template-columns:minmax(9em,13em) minmax(0,1fr) 5.5em;gap:8px 14px;align-items:center}
 .bar .t{height:34px;border-radius:8px;background:#26365C;border:2px solid var(--lite)}
 .bar.kit .t{background:var(--acc)}
-.bar .v{font:700 20px "Space Grotesk",sans-serif;text-align:right;white-space:nowrap}
+.bar .v{font:700 20px Fraunces,Georgia,serif;text-align:right;white-space:nowrap}
 .bar small{display:block;color:var(--lmute);font-size:13px}
 .note{font-size:14px;margin-top:22px;max-width:62em}
 .ai{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
@@ -98,8 +103,8 @@ pre{margin:0;overflow-x:auto;background:var(--deep);color:var(--lite);border-rad
 .offer{display:grid;grid-template-rows:auto 1fr;overflow:hidden}
 .offer video{aspect-ratio:9/16;width:100%;height:auto;background:#000;border-bottom:2px solid var(--line)}
 .offer .in{padding:20px;display:flex;flex-direction:column;gap:10px}
-.offer .pr{font:700 26px "Space Grotesk",sans-serif}
-.offer .pr span{font:500 15px Inter,sans-serif;color:var(--mute)}
+.offer .pr{font:700 26px Fraunces,Georgia,serif}
+.offer .pr span{font:500 15px Montserrat,sans-serif;color:var(--mute)}
 .offer ul{margin:0;padding-left:18px;color:var(--mute)}
 .offer .btn{margin-top:auto}
 .tag{align-self:start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;border:2px solid var(--line);background:var(--acc);color:#060D20}
@@ -107,7 +112,7 @@ pre{margin:0;overflow-x:auto;background:var(--deep);color:var(--lite);border-rad
 .terms b{color:var(--ink)}
 .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
 details{border-bottom:2px solid var(--line);padding:4px 0}
-summary{cursor:pointer;font:700 19px "Space Grotesk",sans-serif;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary{cursor:pointer;font:700 19px Fraunces,Georgia,serif;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
 summary::after{content:"+";color:var(--acct)}
 details[open] summary::after{content:"–"}
 details p{color:var(--mute);padding-bottom:16px}
