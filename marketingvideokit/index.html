@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marketing Video Kit</title>
-<meta name="claude:search" content="Sales page for Marketing Video Kit, a tool that turns a written script into a talking-cartoon marketing video. Visitors watch the demo in a phone frame, compare the one-off price with monthly avatar apps, pick one of six offers and buy the kit at checkout or message about the others. Ice blue and midnight navy with gold buttons, papercut cartoon presenters, and each offer's video ad playable on its card. A product landing page or pricing page.">
+<meta name="claude:search" content="Sales page for Marketing Video Kit, a tool that turns a written script into a talking-cartoon marketing video. Visitors watch the demo in a phone frame, compare the one-off price with monthly avatar apps, buy the Camera-Free Creator bundle at its founding price in naira on Selar or in dollars on Gumroad, or message about the agency, done-for-you and workshop offers. Ice blue and midnight navy with gold buttons, papercut cartoon presenters, and each offer's video ad playable on its card. A product landing page or pricing page.">
 <link rel="canonical" href="https://oluwaseyiashiru.com/marketingvideokit/">
-<meta name="description" content="Write a script, get a talking-cartoon marketing video: one presenter, or two in an interview or review, in your own voice. Runs on your computer. Pay once.">
+<meta name="description" content="Write a script, get a talking-cartoon marketing video: one presenter, or two in an interview or review, in your own voice. The Camera-Free Creator bundle adds your own avatar, templates and a live install session. Pay once.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://oluwaseyiashiru.com/marketingvideokit/">
 <meta property="og:title" content="Marketing Video Kit: write a script, get a talking-cartoon video">
@@ -119,6 +119,9 @@ pre{margin:0;overflow-x:auto;background:var(--deep);color:var(--lite);border-rad
 .offer .pr span{font:500 15px Montserrat,sans-serif;color:var(--mute)}
 .offer ul{margin:0;padding-left:18px;color:var(--mute)}
 .offer .btn{margin-top:auto}
+.offer .btn+.btn{margin-top:0}
+.offer .later{margin:-6px 0 0;font-size:14px;color:var(--mute)}
+@media(min-width:1101px){.offers{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}}
 .tag{align-self:start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;border:2px solid var(--line);background:var(--acc);color:#060D20}
 .terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px;color:var(--mute);font-size:15px}
 .terms b{color:var(--ink)}
@@ -146,7 +149,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <nav><div class="wrap">
   <a class="brand" href="#top"><img class="dot" src="../assets/img/icon-photo-sm.webp" alt="" width="34" height="34">Marketing Video Kit</a>
   <div class="links"><a href="#formats">Formats</a><a href="#how">How it works</a><a href="#cost">Cost</a><a href="#prices">Prices</a><a href="#faq">FAQ</a></div>
-  <a class="btn go" href="#prices">Get the kit</a>
+  <a class="btn go" href="#prices">Get the bundle</a>
 </div></nav>
 
 <header class="band" id="top"><div class="wrap">
@@ -156,10 +159,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       <h1>Write a <span class="hl-b">script.</span><br><em>Get a talking-cartoon <span class="hl-u">video.</span></em></h1>
       <p class="lede">One presenter, or two people in an interview or a product review. Lip-synced, in a free voice or a clone of your own, with captions, music and a cover. It runs on your computer. You pay once.</p>
       <div class="acts">
-        <a class="btn go" data-offer="launch" href="#prices">Get the kit for $19</a>
-        <a class="btn" href="#formats">See what it makes</a>
+        <a class="btn go" data-pay="selar" href="https://selar.com/296r31kt11" rel="noopener">Pay ₦85,000 on Selar</a>
+        <a class="btn" data-pay="gumroad" href="https://oluwaseyiashiru.gumroad.com/l/MarketingVideoKit" rel="noopener">Pay $99 on Gumroad</a>
       </div>
-      <p class="price"><b>$19 / ₦15,000 once</b> at launch, then $29 / ₦25,000. No subscription, no minute limits.</p>
+      <p class="price"><b>₦85,000 / $99 once</b> for the first 25 buyers, then ₦120,000 / $149. Kit, your own avatar, templates and a live install session. No subscription, no minute limits.</p>
     </div>
     <div class="stage">
       <div class="script cut" aria-hidden="true"><small>video.json</small>{ <span class="k">"speaker"</span>: "ada",<br>&nbsp;&nbsp;<span class="k">"pose"</span>: "point",<br>&nbsp;&nbsp;<span class="k">"say"</span>: "Pay once.",<br>&nbsp;&nbsp;<span class="k">"card"</span>: { "type": "cta" } }</div>
@@ -200,7 +203,7 @@ python -m mvk stills video.json --at 1,5,9</pre></div>
 </div></section>
 
 <section class="band dark" id="cost"><div class="wrap">
-  <div class="head"><h2>A year of videos <span class="hl-b">for</span> <em class="hl-u">one payment</em></h2><p>Twelve months on the entry plans of two hosted avatar apps, against the kit licence.</p></div>
+  <div class="head"><h2>A year of videos <span class="hl-b">for</span> <em class="hl-u">one payment</em></h2><p>Twelve months on the entry plans of two hosted avatar apps, against the bundle at its founding price.</p></div>
   <div class="bars" id="bars"></div>
   <p class="note">Monthly prices as reported in December 2026 pricing reviews; check each vendor's own page. They are not like for like: those apps make photo-real avatars and limit minutes, the kit makes illustrated cartoons with no minute limit. You pay in computer time and in writing good scripts.</p>
 </div></section>
@@ -215,11 +218,11 @@ python -m mvk stills video.json --at 1,5,9</pre></div>
 </div></section>
 
 <section class="band" id="prices" style="padding-top:0"><div class="wrap">
-  <div class="head"><h2>Pick <span class="hl-b">your</span> <em class="hl-u">offer</em></h2><p>The kit licence is the only one-off price. The other offers are monthly, except the workshop, which is per team. Naira for buyers in Nigeria, dollars elsewhere.</p></div>
+  <div class="head"><h2>Pick <span class="hl-b">your</span> <em class="hl-u">offer</em></h2><p>The Camera-Free Creator bundle is paid once: ₦85,000 / $99 for the first 25 buyers, then ₦120,000 / $149. Pay in naira on Selar or in dollars on Gumroad. The other offers are monthly, except the workshop, which is per team.</p></div>
   <div class="offers" id="offers"></div>
   <div class="terms">
-    <p><b>Refunds.</b> 7 days on the kit licence if it won't install on your machine. Monthly offers can be cancelled before the next month.</p>
-    <p><b>Updates.</b> The kit licence includes 12 months of updates. After that, updates are optional at $12 / ₦10,000 a year; your version keeps working.</p>
+    <p><b>First-video guarantee.</b> Attend the install session, and if you still can't make your first video within 7 days of buying, we refund the bundle in full. Monthly offers can be cancelled before the next month.</p>
+    <p><b>Updates.</b> The kit includes 12 months of updates. After that, updates are optional at $12 / ₦10,000 a year; your version keeps working.</p>
     <p><b>Licence.</b> One buyer, for your own and your clients' videos. No sharing or resale of the code. The videos you make are yours.</p>
   </div>
 </div></section>
@@ -229,10 +232,10 @@ python -m mvk stills video.json --at 1,5,9</pre></div>
     <h2>Good <em class="hl-u">questions</em></h2>
     <details><summary>What do I need to run it?</summary><p>Python 3.10 or newer, Node.js 18 or newer and ffmpeg, on Windows, macOS or Linux. The install guide covers each system step by step.</p></details>
     <details><summary>Can it use my own voice?</summary><p>Yes. Record a clear 10 to 30 second clip and the clone voice runs on your computer; the clip never leaves it. Cloned lines take about a minute each on a normal computer. Only clone a voice with that person's consent.</p></details>
-    <details><summary>Can the cartoon look like me?</summary><p>You can adjust a preset yourself: skin, hair, beard, outfit, glasses. Or take Kit + avatar of you, and we tune one to your photo with two rounds of changes.</p></details>
+    <details><summary>Can the cartoon look like me?</summary><p>You can adjust a preset yourself: skin, hair, beard, outfit, glasses. Or get the bundle, and we tune one to your photo with two rounds of changes.</p></details>
     <details><summary>Can I use my brand?</summary><p>Yes: your colours, fonts and logo from one brand file that all your videos share.</p></details>
     <details><summary>Will this get me customers?</summary><p>It makes videos faster and cheaper. Results depend on your offer and your script, so we promise none.</p></details>
-    <details><summary>Setup sounds technical.</summary><p>If it won't install on your machine within 7 days, you get your money back. Or skip setup with the done-for-you month.</p></details>
+    <details><summary>Setup sounds technical.</summary><p>The bundle includes a live 90-minute group install session where we make your first video together. If you still can't make it within 7 days of buying, you get your money back. Or skip setup with the done-for-you month.</p></details>
   </div>
   <div class="limits cut">
     <h3>Honest limits</h3>
@@ -248,48 +251,48 @@ python -m mvk stills video.json --at 1,5,9</pre></div>
 
 <section class="band dark close"><div class="wrap">
   <h2>Your next video <span class="hl-b">is a</span> <em class="hl-u">script away.</em></h2>
-  <div class="acts"><a class="btn go" data-offer="launch" href="#prices">Get the kit for $19</a><a class="btn" data-offer="avatar" href="#prices">Get an avatar of you</a></div>
-  <p>Launch price for the first 14 days or the first 50 buyers.</p>
+  <div class="acts"><a class="btn go" data-pay="selar" href="https://selar.com/296r31kt11" rel="noopener">Pay ₦85,000 on Selar</a><a class="btn" data-pay="gumroad" href="https://oluwaseyiashiru.gumroad.com/l/MarketingVideoKit" rel="noopener">Pay $99 on Gumroad</a></div>
+  <p>Founding price for the first 25 buyers, then ₦120,000 / $149.</p>
 </div></section>
 
 <footer class="band" style="padding-block:28px"><div class="wrap">
   <span>Marketing Video Kit, by <a href="https://oluwaseyiashiru.com/">Oluwaseyi Ashiru</a></span>
-  <span>Questions, or to book an avatar, agency, done-for-you or workshop: WhatsApp <a href="https://wa.me/2348032925957" class="nw">+234 803 292 5957</a></span>
+  <span>Questions, or to book agency, done-for-you or the workshop: WhatsApp <a href="https://wa.me/2348032925957" class="nw">+234 803 292 5957</a></span>
 </div></footer>
 
 <script>
 {
-  // An offer with a pay URL goes to checkout; the rest open WhatsApp with a prefilled message.
+  // An offer with pay links goes to checkout (naira on Selar, dollars on Gumroad); the rest open WhatsApp with a prefilled message.
   const WA = 'https://wa.me/2348032925957?text=';
-  const SELAR = 'https://selar.com/q7c169cg82';
+  const PAY = {selar:'https://selar.com/296r31kt11', gumroad:'https://oluwaseyiashiru.gumroad.com/l/MarketingVideoKit'};
   const offers = [
-    {id:'launch', name:'Launch price', usd:'$19', ngn:'₦15,000', per:'once', tag:'First 14 days', img:'ad-launch.jpg', vid:'ad-launch.mp4', inc:['The full kit','12 months of updates','The install and use guide'], cta:'Get the kit', msg:'Hi, I want Marketing Video Kit at the launch price (KIT).', pay:SELAR},
-    {id:'kit', name:'Kit licence', usd:'$29', ngn:'₦25,000', per:'once', img:'ad-kit-licence.jpg', vid:'ad-kit-licence.mp4', inc:['The full kit and examples','12 months of updates','Skill and MCP connector'], cta:'Buy the licence', msg:'Hi, I want the Marketing Video Kit licence (KIT).', pay:SELAR},
-    {id:'avatar', name:'Kit + avatar of you', usd:'$69', ngn:'₦55,000', per:'a month', img:'ad-avatar-of-you.jpg', vid:'ad-avatar-of-you.mp4', inc:['The full kit','A cartoon preset tuned to your photo','Two rounds of changes, a sheet of every pose and mouth'], cta:'Get your avatar', msg:'Hi, I want Kit + avatar of you (AVATAR). I will send one clear photo.', pay:''},
+    {id:'bundle', name:'Camera-Free Creator bundle', usd:'$99', ngn:'₦85,000', per:'once', tag:'Founding price, first 25 buyers', later:'Then ₦120,000 / $149', img:'ad-avatar-of-you.jpg', vid:'ad-avatar-of-you.mp4', inc:['Marketing Video Kit v1, licensed for your own and your clients\' videos','A cartoon avatar tuned to your photo, with two rounds of changes','Ten script templates for your niche','Your brand file, set up from your logo and colours','A live 90-minute group install session','A prompt pack for titles, captions and hashtags'], pay:true},
     {id:'agency', name:'Agency licence', usd:'$99', ngn:'₦80,000', per:'a month', img:'ad-agency.jpg', vid:'ad-agency.mp4', inc:['Use for up to 10 clients','A brand kit for each client','5 starter templates'], cta:'Ask about agency', msg:'Hi, I want details of the Marketing Video Kit agency licence (AGENCY).', pay:''},
     {id:'dfy', name:'Done-for-you month', usd:'$390', ngn:'₦300,000', per:'a month', img:'ad-done-for-you.jpg', vid:'ad-done-for-you.mp4', inc:['12 videos a month from your briefs','In your voice','Covers and posting copy'], cta:'Book a call', msg:'Hi, I want to book a call about done-for-you videos (VIDEO).', pay:''},
     {id:'workshop', name:'Team workshop', usd:'$250', ngn:'₦200,000', per:'per team', img:'ad-team-workshop.jpg', vid:'ad-team-workshop.mp4', inc:['2 hours, live','Install and your first video','A custom template for your team'], cta:'Book the workshop', msg:'Hi, I want to book the Marketing Video Kit team workshop (WORKSHOP).', pay:''}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const href = o => o.pay || WA + encodeURIComponent(o.msg);
+  const href = o => WA + encodeURIComponent(o.msg);
   document.getElementById('offers').innerHTML = offers.map(o => `
     <article class="offer cut" id="offer-${o.id}">
       <video src="${o.vid}" poster="${o.img}" controls playsinline preload="none" aria-label="${esc(o.name)} video ad"></video>
       <div class="in">
         ${o.tag ? `<span class="tag">${esc(o.tag)}</span>` : ''}
         <h3>${esc(o.name)}</h3>
-        <p class="pr"><span class="nw">${o.usd} / ${o.ngn}</span> <span>${esc(o.per)}</span></p>
+        <p class="pr"><span class="nw">${o.ngn} / ${o.usd}</span> <span>${esc(o.per)}</span></p>
+        ${o.later ? `<p class="later">${esc(o.later)}</p>` : ''}
         <ul>${o.inc.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
-        <a class="btn ${o.id === 'launch' ? 'go' : ''}" href="${esc(href(o))}" rel="noopener">${esc(o.cta)}</a>
+        ${o.pay
+          ? `<a class="btn go" href="${esc(PAY.selar)}" rel="noopener">Pay ${o.ngn} on Selar</a><a class="btn" href="${esc(PAY.gumroad)}" rel="noopener">Pay ${o.usd} on Gumroad</a>`
+          : `<a class="btn" href="${esc(href(o))}" rel="noopener">${esc(o.cta)}</a>`}
       </div>
     </article>`).join('');
-  for (const a of document.querySelectorAll('a[data-offer]')) {
-    const o = offers.find(x => x.id === a.dataset.offer);
-    if (o) a.href = href(o);
+  for (const a of document.querySelectorAll('a[data-pay]')) {
+    if (PAY[a.dataset.pay]) { a.href = PAY[a.dataset.pay]; a.rel = 'noopener'; }
   }
 
   const year = [
-    {name:'Marketing Video Kit', sub:'Kit licence, paid once', v:29, kit:true},
+    {name:'Marketing Video Kit', sub:'Bundle, paid once (founding price)', v:99, kit:true},
     {name:'Synthesia Starter', sub:'$19 a month × 12', v:228},
     {name:'HeyGen Creator', sub:'$29 a month × 12', v:348}
   ];
