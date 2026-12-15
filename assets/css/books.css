@@ -142,3 +142,10 @@ main.inner-main:has(.bk-next) + .foot { margin-top: 0; }
 .bk-two { display: flex; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 860px) { .bk-wide { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .bk-fan { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bk-filter { overflow-x: auto; } .bk-chip { flex: 0 0 auto; } }
+
+/* Two currencies, briefs */
+.bk-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+.bk-price b { font-size: 1.7rem; }
+.bk-or { font-weight: 600; font-size: 1rem; color: var(--muted); }
+.bk-pay { margin: 8px 0 0; font-size: .82rem; color: var(--muted); }
+.bk-brief { margin: 2px 0 0; color: var(--muted); font-size: .95rem; }

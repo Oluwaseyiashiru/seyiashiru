@@ -60,6 +60,6 @@
   // Track buy clicks as checkout starts
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-book]');
-    if (a && window.oaTrack) window.oaTrack('InitiateCheckout', { content_name: a.dataset.book, value: Number(a.dataset.value) || 0, currency: 'USD' });
+    if (a && window.oaTrack) window.oaTrack('InitiateCheckout', { content_name: a.dataset.book, value: Number(a.dataset.value) || 0, currency: a.dataset.cur || 'USD' });
   });
 })();
