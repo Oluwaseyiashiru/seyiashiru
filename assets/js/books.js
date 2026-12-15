@@ -1,19 +1,22 @@
-/* Books: filter the shelf, "which book first" picker, pointer tilt on each book, reveal on scroll, buy-click tracking. */
+/* Books: show one category at a time, "which book first" picker, pointer tilt on each book, reveal on scroll, buy-click tracking. */
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var cards = Array.prototype.slice.call(document.querySelectorAll('.bk-card'));
 
   // Tally of ready and coming books
-  var ready = cards.filter(function (c) { return c.dataset.s === 'ready'; }).length;
+  var n = function (c) { return Number(c.dataset.n) || 1; };
+  var ready = 0, soon = 0;
+  cards.forEach(function (c) { if (c.dataset.s === 'ready') ready += n(c); else soon += n(c); });
   var r = document.getElementById('bk-ready'), s = document.getElementById('bk-soon');
   if (r) r.textContent = ready;
-  if (s) s.textContent = cards.length - ready;
+  if (s) s.textContent = soon;
+  var cats = document.querySelectorAll('.bk-cat');
 
   // Filter chips
   var chips = document.querySelectorAll('.bk-chip');
   function filter(f) {
     chips.forEach(function (c) { var on = c.dataset.f === f; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-    cards.forEach(function (c) { c.classList.toggle('hide', f !== 'all' && c.dataset.s !== f); });
+    cats.forEach(function (c) { c.classList.toggle('hide', f !== 'all' && c.dataset.cat !== f); });
   }
   chips.forEach(function (c) { c.addEventListener('click', function () { filter(c.dataset.f); }); });
 
