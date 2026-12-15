@@ -1,4 +1,4 @@
-/* Books: show one category at a time, "which book first" picker, pointer tilt on each book, reveal on scroll, buy-click tracking. */
+/* Books: show one category at a time, "which book first" picker, books that revolve in and open on tap or hover, reveal on scroll, buy-click tracking. */
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var cards = Array.prototype.slice.call(document.querySelectorAll('.bk-card'));
@@ -31,22 +31,19 @@
       card.classList.remove('lit'); void card.offsetWidth; card.classList.add('lit');
       card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
       var d = card.querySelector('details'); if (d) d.open = true;
+      var bk = card.querySelector('.book3d'); if (bk) { bk.classList.add('open'); bk.setAttribute('aria-pressed', 'true'); }
     });
   });
 
-  // Tilt each book toward the pointer
-  if (!reduce) {
-    cards.forEach(function (c) {
-      var book = c.querySelector('.book'), box = c.querySelector('.bk-3d');
-      if (!book || !box) return;
-      box.addEventListener('pointermove', function (e) {
-        var rc = box.getBoundingClientRect();
-        var x = (e.clientX - rc.left) / rc.width - 0.5, y = (e.clientY - rc.top) / rc.height - 0.5;
-        book.style.setProperty('--ry', (x * 34 - 8).toFixed(1) + 'deg');
-        book.style.setProperty('--rx', (-y * 16).toFixed(1) + 'deg');
-      });
-      box.addEventListener('pointerleave', function () { book.style.removeProperty('--ry'); book.style.removeProperty('--rx'); });
-    });
+  // Each book: tap to open and close; revolve once as it comes into view
+  document.querySelectorAll('.book3d').forEach(function (bk) {
+    bk.addEventListener('click', function () { var o = bk.classList.toggle('open'); bk.setAttribute('aria-pressed', o ? 'true' : 'false'); });
+  });
+  if (!reduce && 'IntersectionObserver' in window) {
+    var spin = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('go'); spin.unobserve(e.target); } });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('.b-spin').forEach(function (el) { spin.observe(el); });
   }
 
   // Reveal on scroll
