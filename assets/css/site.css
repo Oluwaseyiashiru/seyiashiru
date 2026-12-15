@@ -322,7 +322,7 @@ main.inner-main { min-height: calc(100vh - 104px); padding-bottom: 72px; }
 .ns-gb:hover .ns-t, .ns-gb:focus-visible .ns-t { color: var(--gold-ink); transform: translateX(14px); font-style: italic; }
 .ns-gb:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
 .ns-sub { list-style: none; margin: 0; padding: 0 0 0 3.2rem; max-height: 0; overflow: hidden; transition: max-height .5s var(--ease); }
-.ns-g.open .ns-sub { max-height: 320px; }
+.ns-g.open .ns-sub { max-height: 440px; }
 .ns-sub a { display: flex; flex-direction: column; gap: 2px; padding: 10px 0 10px 14px; border-left: 2px solid var(--rule); color: var(--ink); text-decoration: none; opacity: 1 !important; transform: none !important; border-bottom: 0 !important; }
 .ns-sub a:hover .ns-st, .ns-sub a:focus-visible .ns-st { color: var(--gold-ink); font-style: italic; transform: translateX(10px); }
 .ns-sub a[aria-current="page"] { border-left-color: var(--gold); }
