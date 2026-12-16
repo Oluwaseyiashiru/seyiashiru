@@ -265,3 +265,5 @@ main.inner-main:has(.bk-next) + .foot { margin-top: 0; }
 .pg-k { font-size: .5rem; letter-spacing: .1em; }
 .pg-t { display: flex; align-items: center; font: 500 .72rem/1.45 var(--display); font-style: normal; }
 .pg-a { font-size: .46rem; letter-spacing: .1em; padding-top: 6px; }
+.b-inside { border-radius: 4px 1px 1px 4px; }
+.b-page { border-radius: 1px 4px 4px 1px; }
