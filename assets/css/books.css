@@ -267,3 +267,11 @@ main.inner-main:has(.bk-next) + .foot { margin-top: 0; }
 .pg-a { font-size: .46rem; letter-spacing: .1em; padding-top: 6px; }
 .b-inside { border-radius: 4px 1px 1px 4px; }
 .b-page { border-radius: 1px 4px 4px 1px; }
+
+/* Drawn covers, tidied (Dec 16): centred, label and author on one small line, badge level and centred on the top edge */
+.book3d .cover { justify-content: space-between; align-items: center; text-align: center; gap: 6px; padding: 15% 10% 13%; }
+.book3d .cover::before { inset: 6% 7%; }
+.book3d .cv-k { font-size: .46rem; letter-spacing: .07em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.book3d .cv-t { flex: 1; display: flex; align-items: center; justify-content: center; font-size: clamp(.95rem, 1.6vw, 1.12rem); line-height: 1.15; text-wrap: balance; }
+.book3d .cv-a { align-self: center; font-size: .5rem; letter-spacing: .08em; white-space: nowrap; padding-top: 7px; border-top-width: 1.5px; }
+.book3d .bk-ribbon { top: -10px; right: auto; left: 50%; font-size: .56rem; letter-spacing: .1em; padding: 4px 10px; transform: translateX(-50%) translateZ(14px); }
