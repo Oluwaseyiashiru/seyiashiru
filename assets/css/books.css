@@ -250,3 +250,18 @@ main.inner-main:has(.bk-next) + .foot { margin-top: 0; }
 .book3d .bk-ribbon { transition: opacity .4s; }
 .book3d.open .bk-ribbon { opacity: 0; }
 @media (hover: hover) and (pointer: fine) { .bk-card:hover .book3d .bk-ribbon { opacity: 0; } }
+
+/* Open book, tidied (Dec 16): lies flat and faces you, both pages level and the same size, labels on one line, small upright text */
+.book3d.open { --ry: 0deg; --rx: 0deg; }
+.book3d.open .b-cover { transform: translateZ(1px) rotateY(-180deg); }
+.bk-stage:has(.book3d.open) .b-float { animation: none; }
+@media (hover: hover) and (pointer: fine) {
+  .bk-card:hover .book3d { --ry: 0deg; --rx: 0deg; }
+  .bk-card:hover .book3d .b-cover { transform: translateZ(1px) rotateY(-180deg); }
+  .bk-card:hover .b-float { animation: none; }
+}
+.b-page { inset: 0; transform: translateZ(0); gap: 8px; padding: 14% 11% 12%; }
+.pg-k, .pg-a { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pg-k { font-size: .5rem; letter-spacing: .1em; }
+.pg-t { display: flex; align-items: center; font: 500 .72rem/1.45 var(--display); font-style: normal; }
+.pg-a { font-size: .46rem; letter-spacing: .1em; padding-top: 6px; }
