@@ -1,0 +1,20 @@
+# Keeps the free Supabase project behind Learn Full Stack from pausing after a quiet week.
+# shortcut: GitHub turns schedules off after 60 days without a commit here; re-enable in the Actions tab, or drop this on Supabase Pro.
+name: Supabase check-in
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check-in:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ask the database one harmless question
+        run: |
+          url=$(grep -oP "supabaseUrl: '\K[^']+" learnfullstack/config.js)
+          key=$(grep -oP "supabaseAnonKey: '\K[^']+" learnfullstack/config.js)
+          test "$(curl -sS --fail-with-body --retry 3 --max-time 30 -H "apikey: $key" "$url/rest/v1/rpc/is_admin")" = false
