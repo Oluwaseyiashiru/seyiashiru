@@ -11,6 +11,8 @@ find "$dst" -name '*.html' -not -path '*/books/*' -print0 | xargs -0 sed -i \
   -e 's#https://oluwaseyiashiru.github.io/FollowingJesus/docs/#https://oluwaseyiashiru.com/followingjesus/#g' \
   -e 's#/FollowingJesus/docs/#/followingjesus/#g' \
   -e 's#Why country</a></nav>#Why country</a><a href="/followingjesus/books/">Books</a></nav>#'
+# "./" as an app's id means the whole website, and phones then mix this app up with the main site's
+sed -i 's#"id": "./"#"id": "/followingjesus/"#' "$dst/app.webmanifest" && grep -q '"id": "/followingjesus/"' "$dst/app.webmanifest"
 # Brand colours over the original ones: navy, ice blue, gold. Delete from here to "end colours" to go back to the original look.
 sed -i -E \
   -e 's/#(0b1018|0f1622)/#060D20/gI' -e 's/#ece8e0/#DCEBFF/gI' -e 's/#b7bdc9/#9DB0D3/gI' -e 's/#(ffcd78|f3cf8d|ffe2b0)/#D4A24C/gI' \
@@ -19,19 +21,19 @@ sed -i -E \
 find "$dst" \( -name '*.html' -o -name app.webmanifest \) -not -path '*/books/*' -print0 | xargs -0 sed -i 's/#0b1018/#060D20/g'
 grep -q -- '--night:#060D20' "$dst/site.css" && grep -q -- '--lamp:#D4A24C' "$dst/site.css"
 # end colours
-# The brand's subheadings, day / night / auto, clear cache, the WhatsApp channel and the copyright line.
+# The brand's subheadings, menu, clear cache, the WhatsApp channel and the copyright line.
 # Delete from here to "end additions" to go back to the original pages.
 add="$(dirname "$0")/followingjesus"; brand="$(dirname "$0")/../assets/css/site.css"
 cp "$add/fraunces-latin-normal.woff2" "$dst/fonts/"
-{ cat "$add/headings.css" "$add/theme.css"; sed -n '/Day \/ night: the orbit toggle/,/^@media (max-width: 640px) { .float-tools/p' "$brand"; } >> "$dst/site.css"
-cat "$add/headings.js" "$add/theme.js" >> "$dst/site.js"
-# The theme is set in the head, so a page never opens in the wrong one first
+{ cat "$add/headings.css" "$add/brand.css"
+  sed -n -e '/Day \/ night: the orbit toggle/,/^@media (max-width: 640px) { .float-tools/p' -e '/^\.nav-orb {/,/^@media (prefers-reduced-motion: reduce) { .nav-sheet/p' \
+    -e '/menu groups: tap a heading/,/^@media (max-width: 760px) { .ns-gb/p' "$brand"; } >> "$dst/site.css"
+cat "$add/headings.js" "$add/brand.js" >> "$dst/site.js"
 find "$dst" -name '*.html' -not -path '*/books/*' -print0 | xargs -0 sed -i \
-  -e 's#^<title>#<script>{let m;try{m=localStorage.getItem("oa-theme")}catch{}document.documentElement.dataset.theme=m=="dark"||m=="light"?m:matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"}</script>\n<title>#' \
-  -e 's#^</body>#<footer class="rights">© '"$(date +%Y)"' Oluwaseyi Ashiru. All rights reserved.</footer>\n</body>#'
+  's#^</body>#<footer class="rights">© '"$(date +%Y)"' Oluwaseyi Ashiru. All rights reserved.</footer>\n</body>#'
 # The font for reading without internet, and a mark that tells installed apps when any of this changes
 echo "self.FILES.push(\"fonts/fraunces-latin-normal.woff2\"); // $(cat "$add"/* "$brand" "$0" | sha1sum | cut -c1-12)" >> "$dst/files.js"
-grep -q 'float-tools .orbit-toggle svg' "$dst/site.css" && grep -q 'oa-theme' "$dst/index.html" && grep -q 'class="rights"' "$dst/index.html"
+grep -q 'float-tools .orbit-toggle svg' "$dst/site.css" && grep -q '^@media (max-width: 760px) { .ns-gb' "$dst/site.css" && grep -q '^\.nav-sheet.open {' "$dst/site.css" && grep -q 'class="rights"' "$dst/index.html"
 # end additions
 ! grep -rlq --include='*.html' '/FollowingJesus/docs/' "$dst"
 grep -q 'href="/followingjesus/books/"' "$dst/index.html"

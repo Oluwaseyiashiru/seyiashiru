@@ -3,7 +3,7 @@
   "name": "Academy · Oluwaseyi Ashiru",
   "short_name": "Academy",
   "start_url": "academy/?app=1",
-  "scope": "./",
+  "scope": "academy/",
   "display": "standalone",
   "background_color": "#F3F8FF",
   "theme_color": "#060D20",

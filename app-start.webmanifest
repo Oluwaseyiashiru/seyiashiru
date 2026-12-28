@@ -3,7 +3,7 @@
   "name": "Oluwaseyi Ashiru — Making Knowledge Usable",
   "short_name": "Oluwaseyi Ashiru",
   "start_url": "start.html?app=1",
-  "scope": "./",
+  "scope": "start",
   "display": "standalone",
   "background_color": "#F3F8FF",
   "theme_color": "#060D20",

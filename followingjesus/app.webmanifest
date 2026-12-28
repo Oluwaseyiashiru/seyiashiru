@@ -2,7 +2,7 @@
   "name": "Following Jesus",
   "short_name": "Following Jesus",
   "description": "A page for each day of the year, and a road through the places of Scripture.",
-  "id": "./",
+  "id": "/followingjesus/",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

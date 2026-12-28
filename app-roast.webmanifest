@@ -3,7 +3,7 @@
   "name": "The Roast Room · Oluwaseyi Ashiru",
   "short_name": "Roast Room",
   "start_url": "roast.html?app=1",
-  "scope": "./",
+  "scope": "roast",
   "display": "standalone",
   "background_color": "#F3F8FF",
   "theme_color": "#060D20",
