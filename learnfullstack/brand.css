@@ -1,0 +1,27 @@
+/* The </> mark on every page, and the certificate. Loaded after the app's own styles. */
+.brand{display:inline-flex;align-items:center;gap:11px}
+.brand::before{content:"";flex:none;width:40px;height:40px;border-radius:10px;background:url(app-icon-192.png) center/cover}
+@media (max-width:520px){
+  .brand{gap:9px}
+  .brand::before{width:36px;height:36px;border-radius:9px}
+  .brand .brand-name{white-space:normal;width:5em;font-size:.95rem;line-height:1.1}
+}
+@media (max-width:380px){.brand .brand-name{display:none}} /* the mark alone, so the menu button fits */
+
+.cert{overflow:hidden;padding:60px 56px 48px 326px;background:#fffdf8;border-color:#060d20;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.cert::before{content:"";position:absolute;inset:0 auto 0 0;width:270px;border-right:5px solid #d4a24c;
+  background:url(code-mark.svg) center/250px no-repeat,radial-gradient(circle at 25% 12%,#1d3a78,#0c1a3d 45%,#060d20)}
+.cert::after{inset:14px 14px 14px 289px;width:auto;height:auto;background:none;border:1.5px solid #d4a24c;pointer-events:none}
+.cert h1{font-size:2.7rem;line-height:1.08;color:#1f3158}
+.cert .who{border-bottom:3px solid #d4a24c;color:#060d20;overflow-wrap:anywhere}
+@media (max-width:720px){
+  .cert{padding:206px 34px 40px}
+  .cert::before{inset:0 0 auto;width:auto;height:160px;border-right:0;border-bottom:5px solid #d4a24c;background-size:176px,auto}
+  .cert::after{inset:177px 12px 12px}
+  .cert h1{font-size:2.1rem}
+  .cert .who{font-size:1.9rem}
+}
+@media print{
+  @page{size:A4 landscape;margin:12mm}
+  .cert{max-width:none;padding:60px 56px 48px 326px;break-inside:avoid}
+}

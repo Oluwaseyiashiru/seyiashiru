@@ -1,5 +1,5 @@
 // "Install the app" under the opening buttons. Learn Full Stack is its own app, apart from Act on it.
-// This file, app.webmanifest, the app-icon files, apple-touch-icon.png and their lines in index.html are not made by the app's build: keep them when a new build is copied in.
+// This file, brand.css, app.webmanifest, the icon and share pictures and their lines in index.html are not made by the app's build: keep them when a new build is copied in.
 (() => {
   navigator.serviceWorker?.register('/sw.js').catch(() => {});
   if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) return;
