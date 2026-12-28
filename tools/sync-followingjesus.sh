@@ -19,5 +19,12 @@ sed -i -E \
 find "$dst" \( -name '*.html' -o -name app.webmanifest \) -not -path '*/books/*' -print0 | xargs -0 sed -i 's/#0b1018/#060D20/g'
 grep -q -- '--night:#060D20' "$dst/site.css" && grep -q -- '--lamp:#D4A24C' "$dst/site.css"
 # end colours
+# The brand's subheadings. Delete from here to "end subheadings" to go back to the original ones.
+add="$(dirname "$0")/followingjesus"
+cp "$add/fraunces-latin-normal.woff2" "$dst/fonts/"
+cat "$add/headings.css" >> "$dst/site.css"
+cat "$add/headings.js" >> "$dst/site.js"
+echo 'self.FILES.push("fonts/fraunces-latin-normal.woff2"); // so the app has it without internet' >> "$dst/files.js"
+# end subheadings
 ! grep -rlq --include='*.html' '/FollowingJesus/docs/' "$dst"
 grep -q 'href="/followingjesus/books/"' "$dst/index.html"
