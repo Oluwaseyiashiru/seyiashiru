@@ -315,7 +315,7 @@ hl-b{color:color-mix(in srgb,var(--ink) 62%,#4A6FB0)}
 @keyframes hl-flow{from{background-position:200% 0}to{background-position:0 0}}
 @media (prefers-reduced-motion:reduce){.hl-u,.hl-u::after{animation:none}}
 
-/* The brand's menu, clear cache and channel buttons, and the copyright line. Their styles are taken from the brand's site.css, added below */
+/* The brand's menu and channel button, and the copyright line. Their styles are taken from the brand's site.css, added below */
 body{min-height:100vh}
 .rights{position:sticky;top:100vh;margin:0;padding:1.6rem 1.25rem;text-align:center;font:400 .95rem/1.5 var(--plain);color:var(--soft);background:var(--night)}
 .float-tools,.nav-orb,.nav-sheet{--bg:var(--page);--surface:var(--page);--gold:#D4A24C;--gold-ink:#E2B866;--muted:var(--soft);--rule:var(--line);--ease:cubic-bezier(.2,.7,.2,1);--display:'Fraunces',Georgia,serif;--body:var(--plain);font-family:var(--plain);line-height:1.5}
@@ -325,7 +325,7 @@ body{min-height:100vh}
 .nav-sheet .ns-list a[aria-current] .ns-t{color:var(--gold-ink);font-style:italic;transform:translateX(14px)}
 body.nav-open .top{background:var(--page)}
 @media(max-width:760px){.nav-sheet{padding-top:110px}.nav-sheet .ns-list a:not(.ns-sub a){grid-template-columns:2.4rem 1fr}}
-@media(min-width:52.01rem){[data-study=journey] .float-tools{justify-content:flex-end;gap:.8rem}} /* clear of the words on the first picture */
+.chan-btn{margin-left:auto}
 @media print{.float-tools,.nav-sheet,.nav-orb,.rights{display:none}}
 /* ---------- Day / night: the orbit toggle ---------- */
 .orbit-toggle {

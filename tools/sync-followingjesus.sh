@@ -21,7 +21,7 @@ sed -i -E \
 find "$dst" \( -name '*.html' -o -name app.webmanifest \) -not -path '*/books/*' -print0 | xargs -0 sed -i 's/#0b1018/#060D20/g'
 grep -q -- '--night:#060D20' "$dst/site.css" && grep -q -- '--lamp:#D4A24C' "$dst/site.css"
 # end colours
-# The brand's subheadings, menu, clear cache, the WhatsApp channel and the copyright line.
+# The brand's subheadings, menu, the WhatsApp channel, the copyright line and a link picture for each page.
 # Delete from here to "end additions" to go back to the original pages.
 add="$(dirname "$0")/followingjesus"; brand="$(dirname "$0")/../assets/css/site.css"
 cp "$add/fraunces-latin-normal.woff2" "$dst/fonts/"
@@ -31,6 +31,7 @@ cp "$add/fraunces-latin-normal.woff2" "$dst/fonts/"
 cat "$add/headings.js" "$add/brand.js" >> "$dst/site.js"
 find "$dst" -name '*.html' -not -path '*/books/*' -print0 | xargs -0 sed -i \
   's#^</body>#<footer class="rights">© '"$(date +%Y)"' Oluwaseyi Ashiru. All rights reserved.</footer>\n</body>#'
+python3 "$add/cards.py" "$dst"
 # The font for reading without internet, and a mark that tells installed apps when any of this changes
 echo "self.FILES.push(\"fonts/fraunces-latin-normal.woff2\"); // $(cat "$add"/* "$brand" "$0" | sha1sum | cut -c1-12)" >> "$dst/files.js"
 grep -q 'float-tools .orbit-toggle svg' "$dst/site.css" && grep -q '^@media (max-width: 760px) { .ns-gb' "$dst/site.css" && grep -q '^\.nav-sheet.open {' "$dst/site.css" && grep -q 'class="rights"' "$dst/index.html"

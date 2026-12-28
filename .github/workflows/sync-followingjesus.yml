@@ -16,12 +16,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: git clone -q --depth 1 https://github.com/Oluwaseyiashiru/FollowingJesus "$RUNNER_TEMP/fj"
+      - run: pip install -q pillow==13.0.0 # draws the link pictures
       - run: tools/sync-followingjesus.sh "$RUNNER_TEMP/fj"
       - name: Publish if anything changed
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -A followingjesus
+          git add -A followingjesus assets/img/followingjesus
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
