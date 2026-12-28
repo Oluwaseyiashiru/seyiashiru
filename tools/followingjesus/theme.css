@@ -1,0 +1,37 @@
+
+/* Day, night or auto. Night is how the pages were made. Day changes the reading parts; the pictures and the skies keep their own light */
+:root[data-theme=light]{--page:#F3F8FF;--ink:#060D20;--soft:#4A5675;--lamp:#8A5F12;--line:rgba(6,13,32,.2);color-scheme:light}
+[data-theme=light] :is(.top,#hero,.dusk,.walk,.year-road,.ahead,.six li,#places,.foot,.rights,.retreat #say){--page:#060D20;--ink:#DCEBFF;--soft:#9DB0D3;--lamp:#D4A24C;--line:rgba(220,235,255,.24);color-scheme:dark}
+[data-theme=light] :is(.walk,.year-road,.foot){color:var(--ink);background-color:var(--page)}
+[data-theme=light] .ahead{isolation:isolate;background:var(--page)}
+/* the picture ends where the words on it end, and what it fades into is night */
+[data-theme=light] .dusk{position:relative}
+[data-theme=light] .dusk::before{content:"";position:absolute;z-index:-2;inset:0;background:var(--page);max-width:none}
+[data-theme=light] body:not(.day,.retreat)>.scene{height:30rem}
+[data-theme=light] .day>.scene{height:min(48rem,88svh)}
+[data-theme=light] .retreat>.scene{-webkit-mask:none;mask:none}
+[data-theme=light] .skip{color:#fff}
+[data-theme=light] summary:hover{color:var(--ink)}
+[data-theme=light] .go:not(.quiet .go,.dusk .go,#hero .go,#say .go,.year-road .go){background:var(--night);color:#fff}
+[data-theme=light] .go:not(.dusk .go,#hero .go,#say .go,.year-road .go):hover{background:var(--lamp);color:#fff}
+[data-theme=light] :is(input:not([type=checkbox],[type=range]),textarea):not(.dusk *){color:var(--ink);background:#fff;border-color:rgba(6,13,32,.5)}
+[data-theme=light] .how button{color:var(--ink)}
+[data-theme=light] .how button:hover{border-color:var(--ink)}
+[data-theme=light] pre{border-color:var(--line)}
+[data-theme=light] #sheet{background:#fff}
+[data-theme=light] .app{padding-top:4rem}
+[data-theme=light] .k2:not(.dusk *,.walk *,.year-road *){--kc:#1F5F9E}
+[data-theme=light] .k1:not(.dusk *,.walk *,.year-road *){--kc:#8A5F12}
+[data-theme=light] .k3:not(.dusk *,.walk *,.year-road *){--kc:#2F7038}
+[data-theme=light] .k4:not(.dusk *,.walk *,.year-road *){--kc:#A8326A}
+[data-theme=light] .k5:not(.dusk *,.walk *,.year-road *){--kc:#5B45A8}
+[data-theme=light] .wd:not(.k .wd,.card .c-o .wd,.dusk *,.walk *,.year-road *){text-decoration-color:rgba(6,13,32,.5)}
+[data-theme=light] .hl-u:not(.walk *,.year-road *,.ahead *){background-image:linear-gradient(100deg,#8A5F12 0%,#C39035 30%,#E2B866 50%,#C39035 70%,#8A5F12 100%)}
+
+/* The copyright line, and the three buttons, whose own styles are taken from the brand's site.css */
+body{min-height:100vh}
+.rights{position:sticky;top:100vh;margin:0;padding:1.6rem 1.25rem;text-align:center;font:400 .95rem/1.5 var(--plain);color:var(--soft);background:var(--night)}
+.float-tools{--bg:var(--page);--surface:var(--page);--gold:#D4A24C;--rule:var(--line);--ease:cubic-bezier(.2,.7,.2,1);--display:'Fraunces',Georgia,serif;font-family:var(--plain);line-height:1.5}
+.chan-btn .hl-g{color:var(--lamp)}
+@media(min-width:52.01rem){[data-study=journey] .float-tools{justify-content:flex-end;gap:.8rem}} /* clear of the words on the first picture */
+@media print{.float-tools,.rights{display:none}}
