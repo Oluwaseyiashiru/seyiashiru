@@ -1,0 +1,30 @@
+# Keeps oluwaseyiashiru.com/followingjesus/ the same as the FollowingJesus repo. Commits only when that site has changed.
+# shortcut: each changed copy adds the 6 MB locked archive to this repo's history; if the repo nears 1 GB, publish Pages from Actions instead.
+name: Update Following Jesus
+on:
+  schedule:
+    - cron: '41 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: sync-followingjesus
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: git clone -q --depth 1 https://github.com/Oluwaseyiashiru/FollowingJesus "$RUNNER_TEMP/fj"
+      - run: tools/sync-followingjesus.sh "$RUNNER_TEMP/fj"
+      - name: Publish if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A followingjesus
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm 'Following Jesus: update from its own repo'
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" # a push made by a workflow does not publish by itself

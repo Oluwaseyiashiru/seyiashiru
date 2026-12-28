@@ -106,12 +106,13 @@ html.is-dark .core-shadow { background: radial-gradient(closest-side, #000, rgba
   .call-ring { width: calc(50vw * 1.16); }
 }
 
-/* the menu sits under the logo, centred, before the quote */
 .home-top { flex-direction: column; gap: 4px; padding-bottom: 4px; }
-.home-menu { display: flex; justify-content: center; }
+/* the menu button stays in the top right corner while the page scrolls, as on the other pages */
+.home-menu .nav-orb { position: fixed; top: calc(18px + env(safe-area-inset-top, 0px)); background: color-mix(in srgb, var(--bg) 82%, transparent); }
+.act1 { z-index: 20; }
 body.nav-open .home-top { z-index: 70; background: transparent; }
 body.nav-open .act1 { z-index: 80; }
-.home-top .wordmark, .home-menu { position: relative; z-index: 60; }
+.home-top .wordmark { position: relative; z-index: 60; }
 
 /* ---------- Scrolling brings order ---------- */
 html:has(body.home-v2) { height: auto; }

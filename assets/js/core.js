@@ -434,7 +434,7 @@
 
   /* ---------------- Install as an app (Start and Roast Room pages) ---------------- */
   var installEvt = null;
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register(location.pathname.indexOf('/sellready/') === 0 ? 'sw.js' : '/sw.js').catch(function () {});
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); installEvt = e; document.querySelectorAll('[data-install]').forEach(function (b) { b.hidden = false; }); });
   window.addEventListener('appinstalled', function () { document.querySelectorAll('[data-install]').forEach(function (b) { b.hidden = true; }); });
   function mountInstall() {

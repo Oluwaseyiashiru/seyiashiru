@@ -167,7 +167,8 @@ html.is-dark .home-link .logo-day { display: none; }
 html.is-dark .home-link .logo-night { display: block; }
 .top-right { display: flex; align-items: center; gap: 6px; }
 /* Navigation: an orbit button that opens a full-screen sheet with a circular reveal */
-.nav-orb { position: relative; z-index: 60; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; display: grid; place-items: center; }
+/* one place on every page, open or closed: the top right corner */
+.nav-orb { position: absolute; top: 18px; right: 20px; z-index: 60; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; display: grid; place-items: center; }
 .nav-orb svg { width: 40px; height: 40px; overflow: visible; }
 @media (max-width: 760px) { .nav-orb svg { width: 46px; height: 46px; } }
 .nav-orb .o-ring { fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-dasharray: 2 4; transform-origin: 24px 24px; animation: ringspin 22s linear infinite; }
@@ -180,15 +181,15 @@ html.is-dark .home-link .logo-night { display: block; }
 .nav-orb[aria-expanded="true"] .o-l1 { transform: translateY(5px) rotate(45deg); }
 .nav-orb[aria-expanded="true"] .o-l3 { transform: translateY(-5px) rotate(-45deg); }
 .nav-orb[aria-expanded="true"] .o-l2 { opacity: 0; transform: translateX(10px); }
-.nav-sheet { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; justify-content: center; gap: 28px;
+.nav-sheet { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; gap: 28px;
   padding: 130px max(24px, 7vw) 50px; background: var(--bg); color: var(--ink); overflow-y: auto;
   clip-path: circle(0 at var(--ox, calc(100% - 50px)) var(--oy, 50px)); visibility: hidden; transition: clip-path .7s cubic-bezier(.7, 0, .2, 1), visibility 0s .7s; }
 
 .nav-sheet.open { clip-path: circle(150vmax at var(--ox, calc(100% - 50px)) var(--oy, 50px)); visibility: visible; transition: clip-path .75s cubic-bezier(.7, 0, .2, 1), visibility 0s; }
 .nav-sheet::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
   background: radial-gradient(60vmax 60vmax at 85% 10%, rgba(212, 162, 76, .14), transparent 60%), radial-gradient(50vmax 50vmax at 0% 100%, rgba(90, 98, 117, .16), transparent 60%); }
-.ns-list { position: relative; list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 0; width: 100%; max-width: 760px; }
-.ns-quote { margin-inline: auto !important; width: 100%; max-width: 760px; }
+.ns-list { position: relative; list-style: none; margin: auto auto 0; /* centred, but never up under the logo */ padding: 0; display: grid; gap: 0; width: 100%; max-width: 760px; }
+.ns-quote { margin: 0 auto auto !important; width: 100%; max-width: 760px; }
 .ns-list a { display: grid; grid-template-columns: 3.2rem 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: baseline; padding: 11px 0; text-decoration: none; color: var(--ink);
   border-bottom: 1px solid var(--rule); opacity: 0; transform: translateY(30px); transition: opacity .5s, transform .6s var(--ease), color .3s; }
 .nav-sheet.open .ns-list a { opacity: 1; transform: none; }
@@ -206,6 +207,7 @@ html.is-dark .home-link .logo-night { display: block; }
 body.nav-open { overflow: hidden; }
 body.nav-open .float-tools { opacity: 0; pointer-events: none; }
 body.nav-open .top { z-index: 70; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (max-height: 700px) { body.nav-open .top, body.nav-open .home-top { background: var(--bg); } } /* the menu scrolls here, so keep it from showing through the logo */
 @media (prefers-reduced-motion: reduce) { .nav-sheet, .nav-sheet.open, .ns-list a { transition: none; } }
 @keyframes bob { 50% { transform: translateY(-4px) rotate(-2deg); } }
 
@@ -276,7 +278,7 @@ main.inner-main { min-height: calc(100vh - 104px); padding-bottom: 72px; }
 @media (max-width: 760px) {
   .home-link img { width: 168px; }
   .top-row { min-height: 84px; }
-  .nav-sheet { padding-top: 100px; }
+  .nav-sheet { padding-top: 120px; }
   .ns-list a { grid-template-columns: 2.4rem 1fr; padding: 12px 0; }
 }
 }
