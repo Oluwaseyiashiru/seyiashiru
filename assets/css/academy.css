@@ -29,6 +29,7 @@ main.inner-main:has(.ac-prog) + .foot { margin-top: 0; }
 .ac-ad-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; }
 .ac-ad-foot b { background: #DCEBFF; padding: 7px 12px; border-radius: 8px; white-space: nowrap; }
 .ac-live h3 { margin: 0; color: #F3F8FF; font-size: 1.6rem; }
+.ac-live .sp-form > *, .ac-live .sp-row > * { min-width: 0; } .ac-live .sp-form :is(select, input:not([type=checkbox], .hp)) { width: 100%; min-width: 0; } /* long dates stay inside the box */
 .ac-live .ac-ok { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; }
 .ac-live .ac-ok input { width: 22px; height: 22px; min-height: 0; flex: none; accent-color: #D4A24C; }
 .ac-next { margin: 0; font-size: .92rem; color: #C9D6EE; }
