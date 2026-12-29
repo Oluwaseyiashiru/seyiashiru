@@ -16,7 +16,15 @@
     function done() {
       window.oaTrack && oaTrack('Lead', { content_name: 'Live class: Meta Ads', value: 50000, currency: 'NGN' });
       f.classList.add('sent');
-      msg.innerHTML = '<b>You’re registered.</b> We’ll send the date and how to pay to your WhatsApp. To get them sooner, <a target="_blank" rel="noopener">message us on WhatsApp</a>.';
+      var b = window.OA_BANK || {};
+      msg.innerHTML = b.number
+        ? '<b>You’re registered.</b> To confirm your place, transfer ₦50,000 to this account:<span class="ac-bank"><span>Bank<b></b></span><span>Account name<b></b></span><span>Account number<b></b></span></span><button class="btn btn-gold" type="button">Copy account number</button><br>Then <a target="_blank" rel="noopener">send your receipt on WhatsApp</a>, and we’ll send you the date.'
+        : '<b>You’re registered.</b> We’ll send the class date and our Wema Bank account details to your WhatsApp. To get them sooner, <a target="_blank" rel="noopener">message us on WhatsApp</a>.';
+      if (b.number) {
+        [b.bank, b.name, b.number].forEach(function (v, i) { msg.querySelectorAll('.ac-bank b')[i].textContent = v; });
+        var copy = msg.querySelector('button');
+        copy.addEventListener('click', function () { navigator.clipboard.writeText(b.number).then(function () { copy.textContent = 'Copied'; }).catch(function () { copy.textContent = b.number; }); });
+      }
       msg.querySelector('a').href = hello;
     }
     function fail() { msg.innerHTML = 'We couldn’t send that just now. Please <a target="_blank" rel="noopener">register on WhatsApp</a> instead.'; msg.querySelector('a').href = hello; btn.disabled = false; }

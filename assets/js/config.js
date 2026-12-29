@@ -22,3 +22,6 @@ window.OA_PAY = { link: 'https://paystack.shop/pay/1dollarc', monthly: 'https://
 
 /* The Roast Room: pay = the Paystack page for one roast (redirects to the room). Empty: booking goes to WhatsApp. */
 window.OA_ROAST = { pay: 'https://paystack.shop/pay/roastmyidea', engine: 'https://engine.oluwaseyiashiru.com' };
+
+/* Bank transfer for paid classes. While the number is empty, the page says the details come on WhatsApp. */
+window.OA_BANK = { bank: 'Wema Bank', name: '', number: '' };

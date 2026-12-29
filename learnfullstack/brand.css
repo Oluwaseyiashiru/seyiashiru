@@ -14,6 +14,9 @@
 .cert::after{inset:14px 14px 14px 289px;width:auto;height:auto;background:none;border:1.5px solid #d4a24c;pointer-events:none}
 .cert h1{font-size:2.7rem;line-height:1.08;color:#1f3158}
 .cert .who{border-bottom:3px solid #d4a24c;color:#060d20;overflow-wrap:anywhere}
+.cert .muted::before{content:"Completed on "}
+.cert>p:last-child{margin-top:26px!important}
+.cert>p:last-child::before{content:url(signature.svg)/"Signed by Oluwaseyi Ashiru";display:block;width:250px;height:122px;margin:0 0 22px -10px}
 @media (max-width:720px){
   .cert{padding:206px 34px 40px}
   .cert::before{inset:0 0 auto;width:auto;height:160px;border-right:0;border-bottom:5px solid #d4a24c;background-size:176px,auto}
@@ -23,5 +26,5 @@
 }
 @media print{
   @page{size:A4 landscape;margin:12mm}
-  .cert{max-width:none;padding:60px 56px 48px 326px;break-inside:avoid}
+  .cert{max-width:none;padding:60px 56px 48px 326px;break-inside:avoid;zoom:.8} /* one A4 page, long names too */
 }

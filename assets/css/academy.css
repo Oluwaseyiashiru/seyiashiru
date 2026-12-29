@@ -31,6 +31,8 @@ main.inner-main:has(.ac-prog) + .foot { margin-top: 0; }
 .ac-live .ac-ok { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; }
 .ac-live .ac-ok input { width: 22px; height: 22px; min-height: 0; flex: none; accent-color: #D4A24C; }
 .ac-next { margin: 0; font-size: .92rem; color: #C9D6EE; }
+.ac-bank { display: grid; gap: 12px; margin: 16px 0; padding: 18px 20px; border-radius: 14px; background: #F3F8FF; color: #4A5675; font-size: .9rem; }
+.ac-bank span { display: grid; } .ac-bank b { font-size: 1.15rem; color: #060D20; } .ac-live .sp-msg .btn { margin-bottom: 14px; }
 .ac-live .sp-msg a { color: #E2B866; font-weight: 600; }
 .ac-live .sp-form.sent > *:not(.sp-msg) { display: none; }
 
