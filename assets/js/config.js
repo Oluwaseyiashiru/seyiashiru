@@ -24,4 +24,4 @@ window.OA_PAY = { link: 'https://paystack.shop/pay/1dollarc', monthly: 'https://
 window.OA_ROAST = { pay: 'https://paystack.shop/pay/roastmyidea', engine: 'https://engine.oluwaseyiashiru.com' };
 
 /* Bank transfer for paid classes. While the number is empty, the page says the details come on WhatsApp. */
-window.OA_BANK = { bank: 'Wema Bank', name: '', number: '' };
+window.OA_BANK = { bank: 'Wema Bank', name: 'Oluwaseyi Ashiru', number: '0238591026' };
