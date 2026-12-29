@@ -1,13 +1,12 @@
 
-/* The brand's menu and channel button, and the copyright line. Their styles are taken from the brand's site.css, added below */
+/* The brand's channel button, and the copyright line. Their styles are taken from the brand's site.css, added below */
 body{min-height:100vh}
 .rights{position:sticky;top:100vh;margin:0;padding:1.6rem 1.25rem;text-align:center;font:400 .95rem/1.5 var(--plain);color:var(--soft);background:var(--night)}
-.float-tools,.nav-orb,.nav-sheet{--bg:var(--page);--surface:var(--page);--gold:#D4A24C;--gold-ink:#E2B866;--muted:var(--soft);--rule:var(--line);--ease:cubic-bezier(.2,.7,.2,1);--display:'Fraunces',Georgia,serif;--body:var(--plain);font-family:var(--plain);line-height:1.5}
+.float-tools{--bg:var(--page);--surface:var(--page);--gold:#D4A24C;--gold-ink:#E2B866;--muted:var(--soft);--rule:var(--line);--ease:cubic-bezier(.2,.7,.2,1);--display:'Fraunces',Georgia,serif;--body:var(--plain);font-family:var(--plain);line-height:1.5}
 .chan-btn .hl-g{color:var(--lamp)}
-.nav-sheet li{margin:0}.nav-sheet .ns-list{margin-block:auto}
-.nav-sheet .ns-t{font-size:clamp(1.45rem,2.6vw,1.9rem);line-height:1.2} /* nine names, so smaller than the brand's four */
-.nav-sheet .ns-list a[aria-current] .ns-t{color:var(--gold-ink);font-style:italic;transform:translateX(14px)}
-body.nav-open .top{background:var(--page)}
-@media(max-width:760px){.nav-sheet{padding-top:110px}.nav-sheet .ns-list a:not(.ns-sub a){grid-template-columns:2.4rem 1fr}}
 .chan-btn{margin-left:auto}
-@media print{.float-tools,.nav-sheet,.nav-orb,.rights{display:none}}
+@media print{.float-tools,.rights{display:none}}
+/* The menu has one more name here, Books: keep all eight on short phones, and on one line on small laptops */
+#menu a{white-space:nowrap}
+@media(min-width:75.01rem) and (max-width:80rem){#menu{gap:1.4rem}}
+@media(max-width:75rem){#menu:popover-open{gap:min(1.1rem,1.8svh);font-size:clamp(1.3rem,5.2svh,2.5rem)}}

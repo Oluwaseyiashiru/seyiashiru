@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#060D20">
+<title>Confirm a certificate · Learn Full Stack</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=2">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;src:url(../assets/fraunces-latin-600-normal-BFCDtZfi.woff2)}
+@font-face{font-family:Montserrat;src:url(../assets/montserrat-latin-400-normal-BLhwKU8k.woff2)}
+@font-face{font-family:Montserrat;font-weight:600;src:url(../assets/montserrat-latin-600-normal-UVxSCcoG.woff2)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 18px;font:1.05rem/1.6 Montserrat,sans-serif;color:#060d20;background:radial-gradient(circle at 25% 12%,#1d3a78,#0c1a3d 45%,#060d20)}
+main{width:100%;max-width:560px;padding:36px 32px;background:#fffdf8;border-top:6px solid #d4a24c;border-radius:16px}
+.mark{width:56px;height:56px;border-radius:14px;display:block;margin-bottom:22px}
+h1{margin:0 0 14px;font:600 2rem/1.15 Fraunces,serif}
+p{margin:0 0 16px}
+#text{font-size:1.15rem}
+.note{color:#4a5675;font-size:.92rem}
+a{color:#16306b;font-weight:600;display:inline-block;padding:8px 0}
+</style>
+</head>
+<body>
+<main>
+<img class="mark" src="../app-icon-192.png" alt="">
+<div role="status">
+<h1 id="title">Checking this certificate…</h1>
+<p id="text"></p>
+</div>
+<p id="note" class="note" hidden>Check that the name and date match the certificate you were given. Learn Full Stack is self-paced, and students mark their own lessons as done.</p>
+<a href="../">See Learn Full Stack</a>
+</main>
+<noscript><style>main{display:none}</style><p style="color:#fff">Turn on JavaScript to check this certificate.</p></noscript>
+<script src="../config.js"></script>
+<script>
+(async () => {
+  const $ = (id) => document.getElementById(id), { supabaseUrl, supabaseAnonKey } = window.LFS_CONFIG;
+  try {
+    const r = await fetch(supabaseUrl + '/rest/v1/rpc/check_certificate', { method: 'POST', headers: { apikey: supabaseAnonKey, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_code: new URLSearchParams(location.search).get('id') || '' }) });
+    if (!r.ok) throw r.status;
+    const c = await r.json();
+    if (!c) {
+      $('title').textContent = 'We have no record of this certificate';
+      $('text').textContent = 'Scan the code again, or ask the person who gave it to you for a new copy.';
+      return;
+    }
+    const b = (t) => Object.assign(document.createElement('b'), { textContent: t });
+    $('title').textContent = 'This certificate is confirmed';
+    $('text').append(b(c.name), ` completed all ${c.stops} stops of `, b(c.course), ' on ', b(new Date(c.completed_on).toLocaleDateString('en-GB', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' })), ', with Oluwaseyi Ashiru’s Learn Full Stack programme.');
+    $('note').hidden = false;
+  } catch {
+    $('title').textContent = 'We could not check this certificate';
+    $('text').textContent = 'Check your internet, then load this page again.';
+  }
+})();
+</script>
+</body>
+</html>

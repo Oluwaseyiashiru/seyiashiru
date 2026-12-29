@@ -46,7 +46,15 @@ fbq('init','1614499843810747');fbq('track','PageView');</script>
 <link rel="stylesheet" href="/assets/css/site.css?v=20261228a">
 <link rel="stylesheet" href="/assets/css/commit2.css?v=20261206b">
 <link rel="stylesheet" href="/assets/css/books.css?v=20261216d">
-<style>.fj-home { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font: 500 1.25rem var(--display); } .fj-home img { border-radius: 10px; }.nav-sheet .ns-t { font-size: clamp(1.45rem, 2.6vw, 1.9rem); line-height: 1.2; } .nav-sheet .ns-list { margin-block: auto; } body.nav-open .top { background: var(--bg); } .float-tools { justify-content: flex-end; }</style>
+<style>.fj-home { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font: 500 1.25rem var(--display); } .fj-home img { border-radius: 10px; }
+/* The same menu as the other Following Jesus pages */
+#menu { position: static; inset: auto; display: flex; align-items: center; gap: 1.7rem; width: auto; height: auto; margin: 0; padding: 0; border: 0; overflow: visible; background: none; color: #fff; font: 400 1rem/1.4 var(--body); }
+#menu a { color: inherit; text-decoration: none; padding: .5rem 0; border-bottom: 1px solid transparent; white-space: nowrap; } #menu a:hover { border-color: #fff; } #menu a[aria-current] { color: #D4A24C; border-color: #D4A24C; }
+.fj-menu { display: none; font: 500 1rem/1 var(--body); min-height: 44px; padding: 0 1.1rem; border: 1px solid rgba(255,255,255,.7); border-radius: 0; background: none; color: #fff; cursor: pointer; }
+@media (max-width: 80rem) { .fj-menu { display: block; } #menu { display: none; }
+#menu:popover-open { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: min(1.1rem, 1.8svh); position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; padding: 0 1.25rem; background: rgba(6,13,32,.97); font: 400 clamp(1.3rem, 5.2svh, 2.5rem)/1.15 var(--display); }
+#menu .fj-menu { position: absolute; top: 1rem; right: 1.25rem; } }
+.float-tools { justify-content: flex-end; }</style>
 </head>
 <body class="inner">
 <!-- Google Tag Manager (noscript) -->
@@ -58,8 +66,8 @@ fbq('init','1614499843810747');fbq('track','PageView');</script>
 <header class="top">
   <div class="wrap top-row">
     <a class="fj-home" href="/followingjesus/"><img src="/followingjesus/icon-192.png" width="44" height="44" alt=""><span>Following Jesus</span></a>
-    <div class="top-right"><button class="nav-orb" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="o-ring" cx="24" cy="24" r="21"/><circle class="o-moon" cx="45" cy="24" r="2.2"/><path class="o-l1" d="M15 19h18"/><path class="o-l2" d="M15 24h12"/><path class="o-l3" d="M15 29h18"/></svg></button>
-    <nav aria-label="Main" id="site-nav" class="nav-sheet"><ol class="ns-list"><li><a href="/followingjesus/today.html"><span class="ns-n">01</span><span class="ns-t">Today</span></a></li><li><a href="/followingjesus/"><span class="ns-n">02</span><span class="ns-t">Journey</span></a></li><li><a href="/followingjesus/path.html"><span class="ns-n">03</span><span class="ns-t">Path of Jesus</span></a></li><li><a href="/followingjesus/year.html"><span class="ns-n">04</span><span class="ns-t">Find a day</span></a></li><li><a href="/followingjesus/studies.html"><span class="ns-n">05</span><span class="ns-t">School of Scriptures</span></a></li><li><a href="/followingjesus/retreat.html"><span class="ns-n">06</span><span class="ns-t">Retreat</span></a></li><li><a href="/followingjesus/people.html"><span class="ns-n">07</span><span class="ns-t">Why country</span></a></li><li><a href="/followingjesus/books/" aria-current="page"><span class="ns-n">08</span><span class="ns-t">Books</span></a></li><li class="ns-g"><button type="button" class="ns-gb" aria-expanded="false"><span class="ns-n">09</span><span class="ns-t">Oluwaseyi Ashiru</span><span class="ns-chev" aria-hidden="true"></span></button><ul class="ns-sub"><li><a href="/"><span class="ns-st">Intro</span></a></li><li><a href="/start.html"><span class="ns-st">Act on it</span></a></li><li><a href="/academy/"><span class="ns-st">Academy</span></a></li><li><a href="/about.html"><span class="ns-st">About Oluwaseyi Ashiru</span></a></li><li><a href="/speak.html"><span class="ns-st">Speaking</span></a></li></ul></li></ol></nav></div>
+    <button type="button" class="fj-menu" popovertarget="menu">Menu</button>
+    <nav id="menu" popover aria-label="Main"><button type="button" class="fj-menu" popovertarget="menu" popovertargetaction="hide">Close</button><a href="/followingjesus/today.html">Today</a><a href="/followingjesus/">Journey</a><a href="/followingjesus/path.html">Path of Jesus</a><a href="/followingjesus/year.html">Find a day</a><a href="/followingjesus/studies.html">School of Scriptures</a><a href="/followingjesus/retreat.html">Retreat</a><a href="/followingjesus/people.html">Why country</a><a href="/followingjesus/books/" aria-current="page">Books</a></nav>
   </div>
 </header>
 
