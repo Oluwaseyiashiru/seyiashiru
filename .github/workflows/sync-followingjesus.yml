@@ -3,7 +3,7 @@
 name: Update Following Jesus
 on:
   schedule:
-    - cron: '41 3 * * *'
+    - cron: '7,22,37,52 * * * *' # every 15 minutes, so both addresses stay the same
   workflow_dispatch:
 permissions:
   contents: write
