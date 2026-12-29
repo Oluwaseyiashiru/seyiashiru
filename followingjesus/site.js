@@ -124,38 +124,4 @@ const place = () => {
 addEventListener("scroll", place, { passive: true });
 addEventListener("resize", place);
 new ResizeObserver(place).observe(document.body);
-
-// The brand's menu, with the names from this site's own menu, and the main site's pages under one heading
-const old = $("#menu"), top = $(".top");
-if (old) {
-  const no = (n) => `<span class="ns-n">${String(n).padStart(2, "0")}</span>`, links = [...old.querySelectorAll("a")];
-  const sheet = Object.assign(document.createElement("nav"), { id: "site-nav", className: "nav-sheet" });
-  sheet.setAttribute("aria-label", "Main");
-  sheet.innerHTML = `<ol class="ns-list">${links.map((a, i) => `<li><a href="${a.getAttribute("href")}"${a.hasAttribute("aria-current") ? ` aria-current="${a.getAttribute("aria-current")}"` : ""}>${no(i + 1)}<span class="ns-t">${a.textContent}</span></a></li>`).join("")}
-<li class="ns-g"><button type="button" class="ns-gb" aria-expanded="false">${no(links.length + 1)}<span class="ns-t">Oluwaseyi Ashiru</span><span class="ns-chev" aria-hidden="true"></span></button><ul class="ns-sub">${[["/", "Intro"], ["/start.html", "Act on it"], ["/academy/", "Academy"], ["/about.html", "About Oluwaseyi Ashiru"], ["/speak.html", "Speaking"]].map(([u, t]) => `<li><a href="${u}"><span class="ns-st">${t}</span></a></li>`).join("")}</ul></li></ol>`;
-  const orb = Object.assign(document.createElement("button"), { type: "button", className: "nav-orb" });
-  orb.setAttribute("aria-controls", "site-nav");
-  orb.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle class="o-ring" cx="24" cy="24" r="21"/><circle class="o-moon" cx="45" cy="24" r="2.2"/><path class="o-l1" d="M15 19h18"/><path class="o-l2" d="M15 24h12"/><path class="o-l3" d="M15 29h18"/></svg>';
-  const set = (open) => {
-    const r = orb.getBoundingClientRect();
-    sheet.style.setProperty("--ox", r.left + r.width / 2 + "px");
-    sheet.style.setProperty("--oy", r.top + r.height / 2 + "px");
-    sheet.classList.toggle("open", open);
-    document.body.classList.toggle("nav-open", open);
-    orb.setAttribute("aria-expanded", open);
-    orb.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
-    if (open) setTimeout(() => sheet.querySelector("a").focus({ preventScroll: true }), 450);
-  };
-  set(false);
-  orb.addEventListener("click", () => set(!sheet.classList.contains("open")));
-  sheet.addEventListener("click", (e) => {
-    const group = e.target.closest(".ns-gb");
-    if (group) group.setAttribute("aria-expanded", group.parentNode.classList.toggle("open"));
-    else if (e.target.closest("a")) set(false);
-  });
-  addEventListener("keydown", (e) => { if (e.key === "Escape" && sheet.classList.contains("open")) { set(false); orb.focus(); } });
-  $$(".top .menu").forEach((b) => b.remove());
-  old.replaceWith(orb);
-  top.after(sheet);
-}
 }
