@@ -13,6 +13,18 @@ find "$dst" -name '*.html' -not -path '*/books/*' -print0 | xargs -0 sed -i \
   -e 's#Why country</a></nav>#Why country</a><a href="/followingjesus/books/">Books</a></nav>#'
 # "./" as an app's id means the whole website, and phones then mix this app up with the main site's
 sed -i 's#"id": "./"#"id": "/followingjesus/"#' "$dst/app.webmanifest" && grep -q '"id": "/followingjesus/"' "$dst/app.webmanifest"
+# The Books page belongs to this repo but wears the same header: copy it from the home page, with whole addresses and Books marked
+python3 - "$dst" <<'PY'
+import re, sys
+from pathlib import Path
+home, books = (Path(sys.argv[1]) / f for f in ("index.html", "books/index.html"))
+header = re.compile(r'<header class="top">.*?</header>', re.S)
+top = re.sub(r'(href|src)="(?!/)(?:index\.html)?', r'\1="/followingjesus/', header.search(home.read_text("utf-8"))[0].replace(" aria-current=page", ""))
+top = top.replace('href="/followingjesus/books/"', 'href="/followingjesus/books/" aria-current="page"')
+page, n = header.subn(lambda _: top, books.read_text("utf-8"))
+assert n == 1 and 'aria-current="page">Books' in page
+books.write_text(page, "utf-8")
+PY
 # Brand colours over the original ones: navy, ice blue, gold. Delete from here to "end colours" to go back to the original look.
 sed -i -E \
   -e 's/#(0b1018|0f1622)/#060D20/gI' -e 's/#ece8e0/#DCEBFF/gI' -e 's/#b7bdc9/#9DB0D3/gI' -e 's/#(ffcd78|f3cf8d|ffe2b0)/#D4A24C/gI' \

@@ -46,14 +46,24 @@ fbq('init','1614499843810747');fbq('track','PageView');</script>
 <link rel="stylesheet" href="/assets/css/site.css?v=20261228a">
 <link rel="stylesheet" href="/assets/css/commit2.css?v=20261206b">
 <link rel="stylesheet" href="/assets/css/books.css?v=20261216d">
-<style>.fj-home { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font: 500 1.25rem var(--display); } .fj-home img { border-radius: 10px; }
-/* The same menu as the other Following Jesus pages */
-#menu { position: static; inset: auto; display: flex; align-items: center; gap: 1.7rem; width: auto; height: auto; margin: 0; padding: 0; border: 0; overflow: visible; background: none; color: #fff; font: 400 1rem/1.4 var(--body); }
-#menu a { color: inherit; text-decoration: none; padding: .5rem 0; border-bottom: 1px solid transparent; white-space: nowrap; } #menu a:hover { border-color: #fff; } #menu a[aria-current] { color: #D4A24C; border-color: #D4A24C; }
-.fj-menu { display: none; font: 500 1rem/1 var(--body); min-height: 44px; padding: 0 1.1rem; border: 1px solid rgba(255,255,255,.7); border-radius: 0; background: none; color: #fff; cursor: pointer; }
-@media (max-width: 80rem) { .fj-menu { display: block; } #menu { display: none; }
-#menu:popover-open { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: min(1.1rem, 1.8svh); position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; padding: 0 1.25rem; background: rgba(6,13,32,.97); font: 400 clamp(1.3rem, 5.2svh, 2.5rem)/1.15 var(--display); }
-#menu .fj-menu { position: absolute; top: 1rem; right: 1.25rem; } }
+<style>
+/* The same header and menu as the other Following Jesus pages, with the values of their site.css. tools/sync-followingjesus.sh copies the names in the menu here */
+@font-face { font-family: 'Libre Caslon Display'; font-display: swap; src: url(/followingjesus/fonts/libre-caslon-display-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Hanken Grotesk'; font-weight: 400; font-display: swap; src: url(/followingjesus/fonts/hanken-grotesk-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Hanken Grotesk'; font-weight: 500; font-display: swap; src: url(/followingjesus/fonts/hanken-grotesk-latin-500-normal.woff2) format('woff2'); }
+.top { --plain: 'Hanken Grotesk', system-ui, sans-serif; --caslon: 'Libre Caslon Display', Georgia, serif; --edge: clamp(1.25rem, 4.5vw, 4.5rem);
+  position: relative; display: flex; justify-content: space-between; align-items: center; gap: 2rem; padding: 1.7rem var(--edge) 2.6rem; color: #fff; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.top a { color: inherit; text-decoration: none; padding: .5rem 0; border-bottom: 1px solid transparent; } .top nav a:hover { border-color: #fff; } .top [aria-current] { color: #D4A24C; border-color: #D4A24C; }
+.top .name { font: 400 clamp(1.75rem, 2.3vw, 2.2rem)/1.1 var(--caslon); white-space: nowrap; display: flex; align-items: center; gap: .8rem; }
+.name small { display: block; font: 500 .367em/1.3 var(--plain); margin-top: .35em; } .name img { width: 3.2rem; height: 3.2rem; border-radius: 50%; }
+#menu { position: static; inset: auto; display: flex; align-items: center; gap: 2.4rem; width: auto; height: auto; margin: 0; padding: 0; border: 0; overflow: visible; background: none; color: inherit; font: 400 1rem/1.4 var(--plain); } #menu a { white-space: nowrap; }
+.menu { display: none; font: 500 1rem/1 var(--plain); min-height: 44px; padding: 0 1.1rem; border: 1px solid rgba(255,255,255,.7); border-radius: 0; background: none; color: inherit; cursor: pointer; }
+@media (min-width: 75.01rem) and (max-width: 80rem) { #menu { gap: 1.4rem; } }
+@media (max-width: 75rem) { .menu { display: block; } #menu { display: none; }
+#menu:popover-open { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: min(1.1rem, 1.8svh); position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; padding: 0 var(--edge); background: rgba(6,13,32,.97); color: #fff; font: 400 clamp(1.3rem, 5.2svh, 2.5rem)/1.15 var(--caslon); }
+#menu .menu { position: absolute; top: 1rem; right: var(--edge); } }
+@media (max-width: 52rem) { .top { padding-block: 1rem 2rem; } }
+@media (max-width: 22.5em) { .top { gap: .8rem; } .name img { width: 2.5rem; height: 2.5rem; } .top .name { gap: .5rem; font-size: 1.5rem; } }
 .float-tools { justify-content: flex-end; }</style>
 </head>
 <body class="inner">
@@ -63,13 +73,7 @@ fbq('init','1614499843810747');fbq('track','PageView');</script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1614499843810747&amp;ev=PageView&amp;noscript=1"></noscript>
 <canvas class="threads" aria-hidden="true"></canvas>
 
-<header class="top">
-  <div class="wrap top-row">
-    <a class="fj-home" href="/followingjesus/"><img src="/followingjesus/icon-192.png" width="44" height="44" alt=""><span>Following Jesus</span></a>
-    <button type="button" class="fj-menu" popovertarget="menu">Menu</button>
-    <nav id="menu" popover aria-label="Main"><button type="button" class="fj-menu" popovertarget="menu" popovertargetaction="hide">Close</button><a href="/followingjesus/today.html">Today</a><a href="/followingjesus/">Journey</a><a href="/followingjesus/path.html">Path of Jesus</a><a href="/followingjesus/year.html">Find a day</a><a href="/followingjesus/studies.html">School of Scriptures</a><a href="/followingjesus/retreat.html">Retreat</a><a href="/followingjesus/people.html">Why country</a><a href="/followingjesus/books/" aria-current="page">Books</a></nav>
-  </div>
-</header>
+<header class="top"><a class="name" href="/followingjesus/"><img src="/followingjesus/icon-192.png" alt="" width="192" height="192"><span>Following Jesus <small>with Oluwaseyi Ashiru</small></span></a><button type="button" class="menu" popovertarget="menu">Menu</button><nav id="menu" popover aria-label="Main"><button type="button" class="menu" popovertarget="menu" popovertargetaction="hide">Close</button><a href="/followingjesus/today.html">Today</a><a href="/followingjesus/">Journey</a><a href="/followingjesus/path.html">Path of Jesus</a><a href="/followingjesus/year.html">Find a day</a><a href="/followingjesus/studies.html">School of Scriptures</a><a href="/followingjesus/retreat.html">Retreat</a><a href="/followingjesus/people.html">Why country</a><a href="/followingjesus/books/" aria-current="page">Books</a></nav></header>
 
 <main class="inner-main">
   <section class="bk-hero">
