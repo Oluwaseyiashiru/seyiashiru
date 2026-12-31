@@ -15,6 +15,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main # the newest copy, not the one from when this run was asked for
       - run: git clone -q --depth 1 https://github.com/Oluwaseyiashiru/FollowingJesus "$RUNNER_TEMP/fj"
       - run: pip install -q pillow==13.0.0 # draws the link pictures
       - run: tools/sync-followingjesus.sh "$RUNNER_TEMP/fj"
@@ -27,5 +29,6 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -qm 'Following Jesus: update from its own repo'
+          git pull -q --rebase
           git push
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" # a push made by a workflow does not publish by itself
